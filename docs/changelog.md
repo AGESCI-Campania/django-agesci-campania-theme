@@ -5,7 +5,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ---
 
-## [Non rilasciato]
+## [2.7.1] — 2026-12-24
 
 ### Modificato
 
@@ -13,7 +13,12 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
   placeholder disattivate con `prefers-reduced-motion`, nuova classe `.modal-xxl`. Nessuna modifica al
   markup. Se hai una copia completa di `base.html`, aggiorna i due link al CDN.
 
-### Pacchetto CoreUI
+### Corretto
+
+- **README su PyPI**: i link relativi (`LICENSE`, `pyproject.toml`, `coreui/`, `docs/coreui.md`) davano 404
+  sulle pagine dei pacchetti: ora sono assoluti.
+
+### Pacchetto CoreUI (0.1.1)
 
 - **CoreUI 5.9.0 → 5.10.0** (`agesci_coreui/base.html`): correzioni a sidebar, dropdown, focus trap, chip input
   e carousel; nuova classe `.modal-xxl`. Nessuna modifica al markup. Se hai una copia completa di
