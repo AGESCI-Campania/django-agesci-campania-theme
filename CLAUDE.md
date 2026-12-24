@@ -348,3 +348,8 @@ FORM_RENDERER = "agesci_theme.forms.AgesciFormRenderer"
 
 `bg-ag-viola`, `bg-ag-azzurro`, `bg-ag-giallo-lc`, `bg-ag-verde-eg`,
 `bg-ag-rosso-rs`, `bg-ag-giallo-oro`, `bg-ag-generico-2` e i corrispettivi `text-ag-*`.
+
+## Private data
+These paths hold private data. Never `git add -f` them, never commit them,
+never upload or paste their content anywhere: `.claude/`, `.idea/`,
+`BOOTSTRAP6_PLAN.md`, `skills-lock.json`, `example_project/db.sqlite3`
