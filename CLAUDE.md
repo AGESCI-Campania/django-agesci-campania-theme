@@ -32,7 +32,7 @@ Python (template tag, context processor), immagini e `_palette.scss`, mentre il
   Modal/Offcanvas/Dropdown → `dialog`/`drawer`/`menu`, classi `theme-*`, prefissi
   responsive (`lg:d-none`), `form-control` sui select, `.check`/`.radio`… Il tema
   base scrive `data-bs-*` fissi (nessun `{% ag_js %}`, rimosso nella 3.0). CoreUI legge
-  SOLO `data-coreui-*` (verificato su CoreUI 5.9.0: `data-bs-*` non apre il modal)
+  SOLO `data-coreui-*` (verificato su CoreUI 5.10.0: `data-bs-*` non apre il modal)
   e ha **copie proprie** con lo stesso percorso dei template del tema
   (`coreui/agesci_coreui/templates/agesci_theme/components/…`, `…/forms/…`,
   `django/forms/…`, `allauth/…`), del JS dei form (`password-toggle.js`,

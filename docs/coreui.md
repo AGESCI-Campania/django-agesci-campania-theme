@@ -183,7 +183,7 @@ virgola. Come `SelectMultiploADiscesa`, non richiede `AgesciFormRenderer`.
 
 ## Il prefisso `data-*`: `data-coreui-*`
 
-CoreUI legge solo gli attributi `data-coreui-*` (verificato su CoreUI 5.9.0:
+CoreUI legge solo gli attributi `data-coreui-*` (verificato su CoreUI 5.10.0:
 un `data-bs-toggle="modal"` non apre il modal). Le copie CoreUI dei template
 dei componenti e dei widget scrivono già `data-coreui-*`, quindi i tag del
 tema (`{% ag_modal_trigger %}`, `{% ag_dropdown %}`, …) funzionano senza

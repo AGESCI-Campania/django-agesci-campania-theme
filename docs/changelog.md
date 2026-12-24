@@ -5,6 +5,16 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ---
 
+## [Non rilasciato]
+
+### Pacchetto CoreUI
+
+- **CoreUI 5.9.0 → 5.10.0** (`agesci_coreui/base.html`): correzioni a sidebar, dropdown, focus trap, chip input
+  e carousel; nuova classe `.modal-xxl`. Nessuna modifica al markup. Se hai una copia completa di
+  `base.html`, aggiorna i due link al CDN.
+
+---
+
 ## [3.0.0a5] — 2026-11-25 (pre-release)
 
 ### Aggiunto
