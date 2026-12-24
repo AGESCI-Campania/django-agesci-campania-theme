@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="{% static agesci_theme_favicon_16 %}">
 
   {# CoreUI 5 (free, MIT): include tutto Bootstrap 5.3 + sidebar, header, callout, avatar, chip… #}
-  <link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.9.0/dist/css/coreui.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.10.0/dist/css/coreui.min.css" rel="stylesheet">
   {# Font del manuale immagine coordinata #}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -127,7 +127,7 @@
 
   {# Prima di coreui.bundle: ripristina lo stato "unfoldable" prima che CoreUI inizializzi la sidebar #}
   <script src="{% static 'agesci_coreui/js/layout.js' %}"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.9.0/dist/js/coreui.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.10.0/dist/js/coreui.bundle.min.js"></script>
   <script src="{% static 'agesci_theme/js/password-toggle.js' %}" defer></script>
   <script src="{% static 'agesci_theme/js/multiselect-dropdown.js' %}" defer></script>
   {% block extra_js %}{% endblock %}

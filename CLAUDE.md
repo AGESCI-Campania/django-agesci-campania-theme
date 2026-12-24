@@ -28,7 +28,7 @@ tema base e lo estende (layout nativo CoreUI + componenti free). Dettagli in
   rigeneralo con `npm run build:css` (compila ENTRAMBI i temi) e committa.
 - **Mai `data-bs-*` letterali nei template del tema base** (`agesci_theme/templates/`):
   scrivi `data-{% ag_js %}-toggle` ecc. (`{% load agesci_tags %}`). CoreUI
-  legge SOLO `data-coreui-*` e ignora `data-bs-*` (verificato su CoreUI 5.9.0:
+  legge SOLO `data-coreui-*` e ignora `data-bs-*` (verificato su CoreUI 5.10.0:
   il modal non si apre). `{% ag_js %}` decide da `apps.is_installed("agesci_coreui")`,
   non dal contesto, così funziona negli inclusion tag e nei widget. Nel JS
   usa `window.coreui || window.bootstrap`.

@@ -70,7 +70,7 @@ def ag_js():
     ``"coreui"`` se l'app ``agesci_coreui`` (pacchetto
     django-agesci-campania-coreui-theme) è in ``INSTALLED_APPS``, altrimenti
     ``"bs"``. CoreUI legge SOLO ``data-coreui-*`` e ignora ``data-bs-*``
-    (verificato su CoreUI 5.9.0), quindi i template condivisi scrivono::
+    (verificato su CoreUI 5.10.0), quindi i template condivisi scrivono::
 
         data-{% ag_js %}-toggle="modal"
 

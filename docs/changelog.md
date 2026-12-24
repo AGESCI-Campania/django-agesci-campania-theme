@@ -5,6 +5,22 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ---
 
+## [Non rilasciato]
+
+### Modificato
+
+- **Bootstrap 5.3.8 → 5.3.9** (`base.html`): correzioni a carousel, scrollspy e tooltip, animazioni dei
+  placeholder disattivate con `prefers-reduced-motion`, nuova classe `.modal-xxl`. Nessuna modifica al
+  markup. Se hai una copia completa di `base.html`, aggiorna i due link al CDN.
+
+### Pacchetto CoreUI
+
+- **CoreUI 5.9.0 → 5.10.0** (`agesci_coreui/base.html`): correzioni a sidebar, dropdown, focus trap, chip input
+  e carousel; nuova classe `.modal-xxl`. Nessuna modifica al markup. Se hai una copia completa di
+  `base.html`, aggiorna i due link al CDN.
+
+---
+
 ## [2.7.0] — 2026-09-25
 
 ### Aggiunto
