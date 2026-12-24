@@ -77,8 +77,8 @@ Finché Bootstrap 6 è in alpha il tema viene rilasciato come **pre-release PEP 
 (`3.0.0a1`, `3.0.0a2`, `3.0.0a3`, `3.0.0a4`, `3.0.0a5`, … poi `b`, `rc`, e `3.0.0` quando Bootstrap 6 è stabile):
 
 ```bash
-# versione in pyproject.toml: "3.0.0a5"  (CoreUI: "0.2.0a3" in coreui/pyproject.toml)
-git tag v3.0.0a5                          # tema Bootstrap; per CoreUI: coreui-v0.2.0a3
+# versione in pyproject.toml: "3.0.0a5"  (CoreUI: "0.2.0a4" in coreui/pyproject.toml)
+git tag v3.0.0a5                          # tema Bootstrap; per CoreUI: coreui-v0.2.0a4
 git push origin v3.0.0a5
 gh release create v3.0.0a5 --verify-tag --prerelease --title "v3.0.0a5" --notes "Pre-release: Bootstrap 6.0.0-alpha.2"
 ```
@@ -92,7 +92,7 @@ gh release create v3.0.0a5 --verify-tag --prerelease --title "v3.0.0a5" --notes 
 - Ad ogni nuova alpha di Bootstrap 6: rileggere `https://getbootstrap.com/llms.txt` e la guida di migrazione
   ufficiale, aggiornare versione e hash SRI in `base.html` (blocchi `bootstrap_css` / `bootstrap_js`) e
   ripetere la verifica nel browser (vedi `docs/sviluppo.md`).
-- Il pacchetto CoreUI `0.2.0a3` richiede `django-agesci-campania-theme>=3.0.0a1`: pubblica prima il tema.
+- Il pacchetto CoreUI `0.2.0a4` richiede `django-agesci-campania-theme>=3.0.0a1`: pubblica prima il tema.
 
 ---
 

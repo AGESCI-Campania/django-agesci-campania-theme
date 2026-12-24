@@ -5,9 +5,32 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ---
 
-## [Non rilasciato]
+## [CoreUI 0.2.0a4] — 2026-12-24 (pre-release)
 
-### Pacchetto CoreUI
+Solo il pacchetto CoreUI: il tema resta alla 3.0.0a5.
+
+### Modificato
+
+- **CoreUI 5.9.0 → 5.10.0** (`agesci_coreui/base.html`): correzioni a sidebar, dropdown, focus trap, chip input
+  e carousel; nuova classe `.modal-xxl`. Nessuna modifica al markup. Se hai una copia completa di
+  `base.html`, aggiorna i due link al CDN.
+
+---
+
+## [2.7.1] — 2026-12-24
+
+### Modificato
+
+- **Bootstrap 5.3.8 → 5.3.9** (`base.html`): correzioni a carousel, scrollspy e tooltip, animazioni dei
+  placeholder disattivate con `prefers-reduced-motion`, nuova classe `.modal-xxl`. Nessuna modifica al
+  markup. Se hai una copia completa di `base.html`, aggiorna i due link al CDN.
+
+### Corretto
+
+- **README su PyPI**: i link relativi (`LICENSE`, `pyproject.toml`, `coreui/`, `docs/coreui.md`) davano 404
+  sulle pagine dei pacchetti: ora sono assoluti.
+
+### Pacchetto CoreUI (0.1.1)
 
 - **CoreUI 5.9.0 → 5.10.0** (`agesci_coreui/base.html`): correzioni a sidebar, dropdown, focus trap, chip input
   e carousel; nuova classe `.modal-xxl`. Nessuna modifica al markup. Se hai una copia completa di

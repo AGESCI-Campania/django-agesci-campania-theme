@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 
 [manifest]
@@ -268,7 +268,7 @@ wheels = [
 
 [[package]]
 name = "django-agesci-campania-coreui-theme"
-version = "0.2.0a3"
+version = "0.2.0a4"
 source = { editable = "coreui" }
 dependencies = [
     { name = "django-agesci-campania-theme" },
