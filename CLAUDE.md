@@ -32,6 +32,9 @@ Python (template tag, context processor), immagini e `_palette.scss`, mentre il
   (contrasto sotto 4,5:1). Il token è calcolato da `leggibile-su()` in `_contrasto.scss` sullo
   sfondo peggiore (12% di primario sopra, mouse sulla subnav) e verificato sui CSS compilati da
   `ContrastoBrancheTests`. Attenzione a `opacity` su un antenato: abbassa il contrasto.
+- **Testo del primario su fondo scuro: `--ag-primary-chiaro`**. Colori di stato: nel tema base i token `--bs-{stato}-fg/-bg` sono
+  scuriti in `_bootstrap-overrides.scss`; in CoreUI come testo si usa `--ag-{stato}-testo`, mai `--cui-{stato}` (sotto 4,5:1). Il
+  bianco fisso di Bootstrap/CoreUI sul primario va sostituito con `--ag-on-primary`. Da rimisurare quando si aggiornano i framework.
 - Il **CSS compilato è committato** (`css/agesci.css` e `css/agesci.min.css`,
   più `coreui/.../css/agesci-coreui(.min).css`). Dopo ogni modifica allo SCSS
   rigeneralo con `npm run build:css` (compila ENTRAMBI i temi) e committa.
@@ -207,7 +210,7 @@ uv build --package django-agesci-campania-coreui-theme   # pacchetto CoreUI
 
 Rilascio: tag `vX.Y.Z` → tema Bootstrap, tag `coreui-vX.Y.Z` → tema CoreUI
 (stesso `publish.yml`, vedi `PUBLISHING.md`). La 3.x esce come pre-release
-(`v3.0.0a7`, `gh release create --prerelease`) da `main`; la 2.7.x vive nel branch `bootstrap-5`.
+(`v3.0.0a8`, `gh release create --prerelease`) da `main`; la 2.7.x vive nel branch `bootstrap-5`.
 
 Modificare i colori (richiede Node.js):
 

@@ -53,13 +53,17 @@ $branche: (
   @return k.leggibile-su($c, on-color($c), 4.9);
 }
 
+$grigio: #d9dbde;       // grigio chiaro piu' scuro su cui finisce un link
+$fondo-scuro: #2d3136;  // --bs-bg-3 nello scuro, il piu' chiaro dei fondi scuri
+
 // Genera le variabili tematiche per un dato colore primario
 @mixin tema-primario($primario) {
   $pieno: pieno($primario);
   // Testo sul primario chiaro (e sul bianco). Lo sfondo peggiore e' il passaggio
   // del mouse nella subnav: 12% di primario sopra --ag-primary-subtle.
   $chiaro-scuro: color.mix($primario, schiarisci($primario, 42%), 12%);
-  $testo: k.leggibile-su($primario, $chiaro-scuro);
+  // $grigio: anche i link su righe, fondi "subtle" e grigi chiari (L/C 3,9).
+  $testo: k.leggibile-su(k.leggibile-su($primario, $chiaro-scuro), $grigio);
 
   // Token Bootstrap 6 (il tema e' solo "chiaro": data-bs-theme="light" su <html>)
   --bs-primary-base: #{$pieno};
@@ -82,6 +86,7 @@ $branche: (
   --ag-primary-subtle: #{schiarisci($primario, 42%)};
   --ag-on-primary: #{on-color($primario)};
   --ag-on-primary-subtle: #{$testo};
+  --ag-primary-chiaro: #{k.leggibile-su($primario, $fondo-scuro)}; // testo sui fondi scuri
   // Il logo predefinito e' bianco: dove il testo e' nero diventa nero anche lui.
   --ag-logo-filter: none;
   @if on-color($primario) != p.$agesci-bianco { --ag-logo-filter: brightness(0); }
@@ -97,4 +102,16 @@ $branche: (
   [data-branca="#{$nome}"] {
     @include tema-primario($colore);
   }
+}
+
+// Parti scure dentro la pagina chiara (es. il menu utente): il primario come testo
+// va schiarito, altrimenti si perde (Generico 2: 1,57). Dopo [data-branca], per
+// vincere anche se i due attributi stanno sullo stesso elemento.
+[data-bs-theme="dark"] {
+  --bs-primary-fg: var(--ag-primary-chiaro);
+  --bs-primary-fg-emphasis: color-mix(in srgb, var(--ag-primary-chiaro) 60%, white);
+  --bs-primary-bg-subtle: color-mix(in srgb, var(--ag-primary) 20%, #080a0c);
+  --bs-primary-bg-muted: color-mix(in srgb, var(--ag-primary) 30%, #080a0c);
+  --bs-link-color: var(--ag-primary-chiaro);
+  --bs-link-hover-color: color-mix(in srgb, var(--ag-primary-chiaro) 80%, white);
 }

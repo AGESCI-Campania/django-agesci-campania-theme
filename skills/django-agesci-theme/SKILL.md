@@ -56,6 +56,7 @@ Documentazione completa: https://django-agesci-campania-theme.readthedocs.io/it/
   `data-branca` su `<html>`): usa `var(--ag-primary)`, `bg-ag-*`/`text-ag-*` o `theme-primary`.
   Testo su `--ag-primary-subtle`: `var(--ag-on-primary-subtle)`, mai `var(--ag-primary)` (contrasto insufficiente).
   Fondo pieno con testo: `var(--ag-primary-solid)` + `color: var(--ag-on-primary)`, mai `#fff` fisso (per `lc` il testo è nero).
+  Testo della branca su un fondo scuro: `var(--ag-primary-chiaro)`. Con CoreUI, stati come testo: `var(--ag-danger-testo)` ecc., non `var(--cui-danger)`.
   `var(--ag-primary)` da solo: bordi, icone, decorazioni. Niente `opacity` sui testi. Un logo in `AGESCI_THEME_LOGO_NAVBAR`
   non viene ricolorato: con `lc` ne serve uno scuro (quello predefinito diventa nero da solo).
 - Il CSS del progetto è fuori dai `@layer` di Bootstrap 6 e li batte: un `display:` incondizionato annulla `d-none`/`lg:d-none`.

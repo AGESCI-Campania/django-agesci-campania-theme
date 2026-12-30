@@ -74,6 +74,7 @@ risultato non dà errori ma esce rotto (classi che non fanno nulla, modal che no
   le utility `bg-ag-*` / `text-ag-*` o le classi `theme-primary`. La palette è ufficiale (Manuale Immagine Coordinata 2011).
 - Testo colorato su `--ag-primary-subtle`: `var(--ag-on-primary-subtle)`, mai `var(--ag-primary)` (contrasto insufficiente).
 - Fondo pieno con testo: `background-color: var(--ag-primary-solid); color: var(--ag-on-primary)`, mai `#fff` fisso (per `lc` il testo è nero).
+- Testo della branca su un fondo scuro: `var(--ag-primary-chiaro)`. Con CoreUI, stati come testo: `var(--ag-danger-testo)` ecc., non `var(--cui-danger)`.
 - `--ag-primary` da solo va bene per bordi, icone e decorazioni, non per testi né per fondi con testo. Niente `opacity` sui testi.
 - Logo sul primario: quello predefinito diventa nero da solo per `lc`; un logo impostato con `AGESCI_THEME_LOGO_NAVBAR` non viene
   ricolorato, quindi con `lc` ne serve uno scuro.

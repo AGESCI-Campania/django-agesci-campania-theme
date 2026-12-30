@@ -21,13 +21,16 @@
   @return math.div(math.max($la, $lb) + .05, math.min($la, $lb) + .05);
 }
 
-// Scurisce $c, senza cambiarne la tinta, finche' si legge su $sfondo.
+// Scurisce $c, senza cambiarne la tinta, finche' si legge su $sfondo (se lo
+// sfondo e' scuro, schiarisce).
 // 4.6 e non 4.5: margine per l'arrotondamento dei colori nel browser.
 @function leggibile-su($c, $sfondo, $minimo: 4.6) {
   $l: color.channel($c, "lightness", $space: hsl);
   $r: $c;
-  @while contrasto($r, $sfondo) < $minimo and $l > 0% {
-    $l: math.max($l - 1%, 0%);
+  $passo: -1%;
+  @if _luminanza($sfondo) < .18 { $passo: 1%; }
+  @while contrasto($r, $sfondo) < $minimo and $l > 0% and $l < 100% {
+    $l: math.clamp(0%, $l + $passo, 100%);
     $r: color.change($c, $lightness: $l, $space: hsl);
   }
   @if contrasto($r, $sfondo) < $minimo {

@@ -40,15 +40,52 @@ h1, h2, h3, h4, h5, h6,
   --#{pf.$prefix}btn-disabled-color: var(--ag-on-primary);
 }
 
-.btn-outline-primary {
-  --#{pf.$prefix}btn-color: var(--ag-on-primary-subtle);
-  --#{pf.$prefix}btn-border-color: var(--ag-on-primary-subtle);
+.btn.btn-outline-primary {
+  --#{pf.$prefix}btn-color: var(--#{pf.$prefix}primary-text-emphasis);
+  --#{pf.$prefix}btn-border-color: var(--#{pf.$prefix}primary-text-emphasis);
   --#{pf.$prefix}btn-hover-bg: var(--ag-primary-solid);
   --#{pf.$prefix}btn-hover-border-color: var(--ag-primary-solid);
   --#{pf.$prefix}btn-hover-color: var(--ag-on-primary);
   --#{pf.$prefix}btn-active-bg: var(--ag-primary-solid);
   --#{pf.$prefix}btn-active-border-color: var(--ag-primary-solid);
   --#{pf.$prefix}btn-active-color: var(--ag-on-primary);
+}
+
+// --- Colori di stato come testo ----------------------------------------------
+// Quelli di CoreUI non arrivano a 4,5:1 ne' sul bianco (warning 1,85) ne', per
+// verde e rosso, sui fondi scuri (4,33 e 4,10). Stessa tinta, piu' scura o piu'
+// chiara secondo il fondo. Da ricontrollare quando si aggiorna CoreUI.
+$stati: (success: #1b9e3e, info: #3399ff, warning: #f9b115, danger: #e55353);
+
+@mixin stati-su($sfondo) {
+  @each $stato, $colore in $stati { --ag-#{$stato}-testo: #{k.leggibile-su($colore, $sfondo)}; }
+}
+:root { @include stati-su(#f3f4f7); }
+[data-coreui-theme="dark"], .sidebar-dark, .bg-dark, .text-bg-dark, .dropdown-menu-dark, .ag-hero--dark, .footer-agesci {
+  @include stati-su(#323a49);
+}
+// Riquadri chiari dentro un fondo scuro.
+:is(.bg-dark, .ag-hero--dark, .footer-agesci) :is(.card, .alert, .modal-content, .dropdown-menu, .bg-white, .bg-light, .bg-body):not(.bg-dark, .text-bg-dark, .dropdown-menu-dark, [data-coreui-theme="dark"] *) {
+  @include stati-su(#f3f4f7);
+}
+
+@each $stato in (success, info, warning, danger) {
+  // .btn in piu': nelle parti scure CoreUI ridefinisce la variabile da un antenato.
+  .btn.btn-outline-#{$stato},
+  .btn.btn-ghost-#{$stato} { --#{pf.$prefix}btn-color: var(--ag-#{$stato}-testo); }
+  .chip-outline.chip-#{$stato} { --#{pf.$prefix}chip-color: var(--ag-#{$stato}-testo); }
+  .text-#{$stato},
+  .link-#{$stato},
+  .link-#{$stato}:is(:hover, :focus) { color: var(--ag-#{$stato}-testo) !important; }
+  // Il testo bianco predefinito dei badge non si legge su questi fondi.
+  .badge.bg-#{$stato} { --#{pf.$prefix}badge-color: #{p.$agesci-nero}; }
+}
+.badge.bg-light { --#{pf.$prefix}badge-color: #{p.$agesci-nero}; }
+
+// Messaggi di validazione dei form (errore 3,68).
+:root, [data-coreui-theme="dark"] {
+  --#{pf.$prefix}form-valid-color: var(--ag-success-testo);
+  --#{pf.$prefix}form-invalid-color: var(--ag-danger-testo);
 }
 
 // --- Navbar di brand ---------------------------------------------------------
@@ -82,10 +119,17 @@ a:hover { color: var(--#{pf.$prefix}link-hover-color); }
 // Negli avvisi il colore della branca non si legge su tutti gli sfondi (L/C 3,51)
 .alert a:not(.btn) { color: var(--#{pf.$prefix}alert-link-color); }
 
-.badge.text-bg-primary {
+.text-bg-primary {
   background-color: var(--ag-primary-solid) !important;
   color: var(--ag-on-primary) !important;
 }
+.badge.bg-primary { --#{pf.$prefix}badge-color: var(--ag-on-primary); }
+.link-primary,
+.link-primary:is(:hover, :focus) { color: var(--#{pf.$prefix}primary-text-emphasis) !important; }
+
+// Link semplici su fondi scuri o colorati: seguono il testo, il colore della branca
+// non si legge (fino a 1,02).
+:is([class*="bg-ag-"], .ag-hero--dark, .ag-jumbotron--primary, .bg-dark, .table-dark, .bg-secondary-subtle, .bg-dark-subtle) a:not([class]) { color: inherit; }
 
 .bg-primary { background-color: var(--ag-primary-solid) !important; }
 .text-primary { color: var(--ag-on-primary-subtle) !important; }

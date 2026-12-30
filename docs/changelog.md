@@ -5,6 +5,42 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ---
 
+## [3.0.0a8] e [CoreUI 0.2.0a7] — 2026-12-30 (pre-release)
+
+Verifica generale della leggibilità (WCAG AA, 4,5:1) di tutti i componenti dei due temi, in tutte le branche, anche col mouse sopra,
+col focus e da premuti.
+
+### Modificato
+
+- **Verde e rosso pieni più scuri, tema Bootstrap** (`theme-success`, `theme-danger`, `bg-success`, `bg-danger`, controlli validati):
+  gradini `green-700` e `red-600` della scala di Bootstrap. Il bianco sopra ora supera 4,5:1 (prima 2,82 e 4,41).
+- **`--ag-on-primary-subtle` (link e testi della branca)** un po' più scuro in alcune branche: si legge anche su righe di tabella,
+  fondi `subtle` e grigi chiari.
+
+### Aggiunto
+
+- **`--ag-primary-chiaro`**: il primario schiarito, per i testi sui fondi scuri. Nelle parti con `data-bs-theme="dark"` (CoreUI:
+  `data-coreui-theme="dark"`) testi e link del primario lo usano da soli. La pagina intera resta solo chiara.
+- **CoreUI: `--ag-success-testo`**, `-info-`, `-warning-`, `-danger-`: colori di stato come testo, scuri sui fondi chiari e chiari su
+  quelli scuri (`.bg-dark`, `.sidebar-dark`, `.ag-hero--dark`…).
+
+### Corretto
+
+- **Testi di stato, tema Bootstrap** (`fg-*`, `btn-outline`, `btn-text`, `btn-subtle`, `badge-subtle`, chip): `success`, `info` e
+  `warning` più scuri.
+- **Pulsanti premuti, tema Bootstrap**: il testo non si scurisce più insieme al fondo.
+- **`.btn-outline.ag-btn-light` sul primario**: col mouse sopra il fondo si scurisce invece di schiarirsi.
+- **Tema Bootstrap**: piede delle card `theme-*`, barra di avanzamento senza colore (L/C), nome del sito nell'header col mouse sopra
+  (ora sottolineato, non più trasparente).
+- **CoreUI, form**: messaggi di errore e di conferma (prima 3,68 e 3,49).
+- **CoreUI, stati**: `text-*`, `link-*`, `btn-outline-*`, `btn-ghost-*`, `chip-outline`, `badge bg-*`.
+- **CoreUI, primario**: `text-bg-primary`, `badge bg-primary`, `link-primary`, barra di avanzamento, `nav-underline-border`, chip e
+  voci di elenco colorate.
+- **CoreUI, grigi**: intestazione dei menu, `blockquote-footer`, `text-body-tertiary`.
+- **Link semplici** (senza classi) su `bg-ag-*`, `ag-hero--dark` e `ag-jumbotron--primary`: seguono il colore del testo.
+
+---
+
 ## [3.0.0a7] e [CoreUI 0.2.0a6] — 2026-12-30 (pre-release)
 
 ### Corretto

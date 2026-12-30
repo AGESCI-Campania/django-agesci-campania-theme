@@ -1,8 +1,8 @@
 :root {
   --bs-primary-base: rgb(67.575, 110.45, 192.525);
   --bs-primary-bg: rgb(67.575, 110.45, 192.525);
-  --bs-primary-fg: rgb(57.375, 96.75, 172.125);
-  --bs-primary-fg-emphasis: rgb(49.725, 83.85, 149.175);
+  --bs-primary-fg: rgb(54.825, 92.45, 164.475);
+  --bs-primary-fg-emphasis: rgb(47.175, 79.55, 141.525);
   --bs-primary-bg-subtle: rgb(235.875, 240.25, 248.625);
   --bs-primary-bg-muted: rgb(219.81, 227.86, 243.27);
   --bs-primary-border: rgb(170.85, 190.1, 226.95);
@@ -15,15 +15,16 @@
   --ag-primary-active: rgb(47.175, 79.55, 141.525);
   --ag-primary-subtle: rgb(235.875, 240.25, 248.625);
   --ag-on-primary: #ffffff;
-  --ag-on-primary-subtle: rgb(57.375, 96.75, 172.125);
+  --ag-on-primary-subtle: rgb(54.825, 92.45, 164.475);
+  --ag-primary-chiaro: rgb(124.95, 154.7, 211.65);
   --ag-logo-filter: none;
 }
 
 [data-branca=generico] {
   --bs-primary-base: rgb(67.575, 110.45, 192.525);
   --bs-primary-bg: rgb(67.575, 110.45, 192.525);
-  --bs-primary-fg: rgb(57.375, 96.75, 172.125);
-  --bs-primary-fg-emphasis: rgb(49.725, 83.85, 149.175);
+  --bs-primary-fg: rgb(54.825, 92.45, 164.475);
+  --bs-primary-fg-emphasis: rgb(47.175, 79.55, 141.525);
   --bs-primary-bg-subtle: rgb(235.875, 240.25, 248.625);
   --bs-primary-bg-muted: rgb(219.81, 227.86, 243.27);
   --bs-primary-border: rgb(170.85, 190.1, 226.95);
@@ -36,7 +37,8 @@
   --ag-primary-active: rgb(47.175, 79.55, 141.525);
   --ag-primary-subtle: rgb(235.875, 240.25, 248.625);
   --ag-on-primary: #ffffff;
-  --ag-on-primary-subtle: rgb(57.375, 96.75, 172.125);
+  --ag-on-primary-subtle: rgb(54.825, 92.45, 164.475);
+  --ag-primary-chiaro: rgb(124.95, 154.7, 211.65);
   --ag-logo-filter: none;
 }
 
@@ -58,14 +60,15 @@
   --ag-primary-subtle: rgb(217.4, 160.6918032787, 236.5081967213);
   --ag-on-primary: #ffffff;
   --ag-on-primary-subtle: rgb(94.8, 23.3114754098, 118.8885245902);
+  --ag-primary-chiaro: rgb(202.1, 122.3163934426, 228.9836065574);
   --ag-logo-filter: none;
 }
 
 [data-branca=lc] {
   --bs-primary-base: #f9d616;
   --bs-primary-bg: #f9d616;
-  --bs-primary-fg: rgb(124.9815899582, 106.2075313808, 3.2184100418);
-  --bs-primary-fg-emphasis: rgb(95.149790795, 80.8569037657, 2.450209205);
+  --bs-primary-fg: rgb(110.0656903766, 93.5322175732, 2.8343096234);
+  --bs-primary-fg-emphasis: rgb(80.2338912134, 68.1815899582, 2.0661087866);
   --bs-primary-bg-subtle: rgb(254.359832636, 250.6255230126, 230.140167364);
   --bs-primary-bg-muted: rgb(253.7166527197, 246.230460251, 205.1633472803);
   --bs-primary-border: rgb(251.3046025105, 229.7481171548, 111.4953974895);
@@ -78,7 +81,8 @@
   --ag-primary-active: rgb(194.5891213389, 165.3589958159, 5.0108786611);
   --ag-primary-subtle: rgb(254.359832636, 250.6255230126, 230.140167364);
   --ag-on-primary: #1a1a1a;
-  --ag-on-primary-subtle: rgb(124.9815899582, 106.2075313808, 3.2184100418);
+  --ag-on-primary-subtle: rgb(110.0656903766, 93.5322175732, 2.8343096234);
+  --ag-primary-chiaro: #f9d616;
   --ag-logo-filter: none;
   --ag-logo-filter: brightness(0);
 }
@@ -101,6 +105,7 @@
   --ag-primary-subtle: rgb(184.6911917098, 227.8352331606, 179.3647668394);
   --ag-on-primary: #ffffff;
   --ag-on-primary-subtle: rgb(41.6569948187, 96.9720207254, 34.8279792746);
+  --ag-primary-chiaro: rgb(75.507253886, 175.770984456, 63.129015544);
   --ag-logo-filter: none;
 }
 
@@ -122,6 +127,7 @@
   --ag-primary-subtle: rgb(253.1454545455, 231.3545454545, 232.8613636364);
   --ag-on-primary: #ffffff;
   --ag-on-primary-subtle: rgb(188.5145454545, 14.7854545455, 26.7986363636);
+  --ag-primary-chiaro: rgb(243.8218181818, 112.4781818182, 121.5604545455);
   --ag-logo-filter: none;
 }
 
@@ -143,6 +149,7 @@
   --ag-primary-subtle: rgb(217.4, 160.6918032787, 236.5081967213);
   --ag-on-primary: #ffffff;
   --ag-on-primary-subtle: rgb(94.8, 23.3114754098, 118.8885245902);
+  --ag-primary-chiaro: rgb(202.1, 122.3163934426, 228.9836065574);
   --ag-logo-filter: none;
 }
 
@@ -164,7 +171,17 @@
   --ag-primary-subtle: rgb(180.45, 161.4321428571, 220.7678571429);
   --ag-on-primary: #ffffff;
   --ag-on-primary-subtle: rgb(59.375, 38.1696428571, 104.3303571429);
+  --ag-primary-chiaro: rgb(165.575, 142.7625, 213.9375);
   --ag-logo-filter: none;
+}
+
+[data-bs-theme=dark] {
+  --bs-primary-fg: var(--ag-primary-chiaro);
+  --bs-primary-fg-emphasis: color-mix(in srgb, var(--ag-primary-chiaro) 60%, white);
+  --bs-primary-bg-subtle: color-mix(in srgb, var(--ag-primary) 20%, #080a0c);
+  --bs-primary-bg-muted: color-mix(in srgb, var(--ag-primary) 30%, #080a0c);
+  --bs-link-color: var(--ag-primary-chiaro);
+  --bs-link-hover-color: color-mix(in srgb, var(--ag-primary-chiaro) 80%, white);
 }
 
 @media (min-width: 1024px) {
@@ -195,8 +212,37 @@ h1, h2, h3, h4, h5, h6,
   font-weight: 700;
 }
 
+:root {
+  --bs-success-fg: light-dark(var(--bs-green-700), var(--bs-green-400));
+  --bs-info-fg: light-dark(var(--bs-cyan-700), var(--bs-cyan-400));
+  --bs-warning-fg: light-dark(var(--bs-yellow-800), var(--bs-yellow-400));
+  --bs-success-bg: var(--bs-green-700);
+  --bs-danger-bg: var(--bs-red-600);
+}
+
+.btn-solid[class*=theme-],
+.btn-outline[class*=theme-] {
+  --bs-btn-active-color: var(--bs-theme-contrast);
+}
+
+.chip[class*=theme-]:hover {
+  --bs-theme-fg: var(--bs-theme-fg-emphasis);
+}
+
 .alert[class*=theme-] {
   --bs-theme-fg: var(--bs-theme-fg-emphasis);
+}
+
+.card[class*=theme-]:not(.card-subtle) > .card-footer {
+  color: var(--bs-theme-contrast);
+}
+
+.progress-bar:not([class*=bg-]) {
+  --bs-progress-bar-color: var(--ag-on-primary);
+}
+
+:is([class*=bg-ag-], .bg-4, .ag-hero--dark, .ag-jumbotron--primary) a:not([class]) {
+  color: inherit;
 }
 
 .btn-outline.ag-btn-light {
@@ -213,10 +259,10 @@ h1, h2, h3, h4, h5, h6,
 :is(.ag-header-top, .navbar-agesci, .ag-sidebar--dark, .ag-hero--primary, .ag-jumbotron--primary) .btn-outline.ag-btn-light {
   --bs-btn-color: var(--ag-on-primary);
   --bs-btn-border-color: color-mix(in srgb, var(--ag-on-primary) 70%, transparent);
-  --bs-btn-hover-bg: color-mix(in srgb, var(--ag-on-primary) 12%, transparent);
+  --bs-btn-hover-bg: rgba(0, 0, 0, .12);
   --bs-btn-hover-color: var(--ag-on-primary);
   --bs-btn-hover-border-color: var(--ag-on-primary);
-  --bs-btn-active-bg: color-mix(in srgb, var(--ag-on-primary) 12%, transparent);
+  --bs-btn-active-bg: rgba(0, 0, 0, .12);
   --bs-btn-active-color: var(--ag-on-primary);
   --bs-btn-active-border-color: var(--ag-on-primary);
 }
@@ -392,7 +438,7 @@ h1, h2, h3, h4, h5, h6,
   margin-right: auto;
 }
 .ag-header-top .ag-header-brand:hover {
-  opacity: 0.9;
+  text-decoration: underline;
 }
 .ag-header-top .ag-header-brand img {
   height: 40px;

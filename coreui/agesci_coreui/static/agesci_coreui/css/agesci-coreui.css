@@ -7,11 +7,12 @@
   --ag-primary-active: rgb(47.175, 79.55, 141.525);
   --ag-primary-subtle: rgb(235.875, 240.25, 248.625);
   --ag-on-primary: #ffffff;
-  --ag-on-primary-subtle: rgb(57.375, 96.75, 172.125);
+  --ag-on-primary-subtle: rgb(54.825, 92.45, 164.475);
+  --ag-primary-chiaro: rgb(140.25, 166.5, 216.75);
   --ag-logo-filter: none;
-  --cui-link-color: rgb(57.375, 96.75, 172.125);
-  --cui-link-color-rgb: 57.375, 96.75, 172.125;
-  --cui-link-hover-color: rgb(47.175, 79.55, 141.525);
+  --cui-link-color: rgb(54.825, 92.45, 164.475);
+  --cui-link-color-rgb: 54.825, 92.45, 164.475;
+  --cui-link-hover-color: rgb(44.625, 75.25, 133.875);
   --cui-btn-focus-shadow-rgb: 102, 137, 204;
 }
 
@@ -24,11 +25,12 @@
   --ag-primary-active: rgb(47.175, 79.55, 141.525);
   --ag-primary-subtle: rgb(235.875, 240.25, 248.625);
   --ag-on-primary: #ffffff;
-  --ag-on-primary-subtle: rgb(57.375, 96.75, 172.125);
+  --ag-on-primary-subtle: rgb(54.825, 92.45, 164.475);
+  --ag-primary-chiaro: rgb(140.25, 166.5, 216.75);
   --ag-logo-filter: none;
-  --cui-link-color: rgb(57.375, 96.75, 172.125);
-  --cui-link-color-rgb: 57.375, 96.75, 172.125;
-  --cui-link-hover-color: rgb(47.175, 79.55, 141.525);
+  --cui-link-color: rgb(54.825, 92.45, 164.475);
+  --cui-link-color-rgb: 54.825, 92.45, 164.475;
+  --cui-link-hover-color: rgb(44.625, 75.25, 133.875);
   --cui-btn-focus-shadow-rgb: 102, 137, 204;
 }
 
@@ -42,6 +44,7 @@
   --ag-primary-subtle: rgb(217.4, 160.6918032787, 236.5081967213);
   --ag-on-primary: #ffffff;
   --ag-on-primary-subtle: rgb(94.8, 23.3114754098, 118.8885245902);
+  --ag-primary-chiaro: rgb(208.9, 139.3721311475, 232.3278688525);
   --ag-logo-filter: none;
   --cui-link-color: rgb(94.8, 23.3114754098, 118.8885245902);
   --cui-link-color-rgb: 94.8, 23.3114754098, 118.8885245902;
@@ -58,12 +61,13 @@
   --ag-primary-active: rgb(194.5891213389, 165.3589958159, 5.0108786611);
   --ag-primary-subtle: rgb(254.359832636, 250.6255230126, 230.140167364);
   --ag-on-primary: #1a1a1a;
-  --ag-on-primary-subtle: rgb(124.9815899582, 106.2075313808, 3.2184100418);
+  --ag-on-primary-subtle: rgb(110.0656903766, 93.5322175732, 2.8343096234);
+  --ag-primary-chiaro: #f9d616;
   --ag-logo-filter: none;
   --ag-logo-filter: brightness(0);
-  --cui-link-color: rgb(124.9815899582, 106.2075313808, 3.2184100418);
-  --cui-link-color-rgb: 124.9815899582, 106.2075313808, 3.2184100418;
-  --cui-link-hover-color: rgb(85.2058577406, 72.4066945607, 2.1941422594);
+  --cui-link-color: rgb(110.0656903766, 93.5322175732, 2.8343096234);
+  --cui-link-color-rgb: 110.0656903766, 93.5322175732, 2.8343096234;
+  --cui-link-hover-color: rgb(70.289958159, 59.7313807531, 1.810041841);
   --cui-btn-focus-shadow-rgb: 249, 214, 22;
 }
 
@@ -77,6 +81,7 @@
   --ag-primary-subtle: rgb(184.6911917098, 227.8352331606, 179.3647668394);
   --ag-on-primary: #ffffff;
   --ag-on-primary-subtle: rgb(41.6569948187, 96.9720207254, 34.8279792746);
+  --ag-primary-chiaro: rgb(80.3430051813, 187.0279792746, 67.1720207254);
   --ag-logo-filter: none;
   --cui-link-color: rgb(41.6569948187, 96.9720207254, 34.8279792746);
   --cui-link-color-rgb: 41.6569948187, 96.9720207254, 34.8279792746;
@@ -94,6 +99,7 @@
   --ag-primary-subtle: rgb(253.1454545455, 231.3545454545, 232.8613636364);
   --ag-on-primary: #ffffff;
   --ag-on-primary-subtle: rgb(188.5145454545, 14.7854545455, 26.7986363636);
+  --ag-primary-chiaro: rgb(245.3054545455, 131.3945454545, 139.2713636364);
   --ag-logo-filter: none;
   --cui-link-color: rgb(188.5145454545, 14.7854545455, 26.7986363636);
   --cui-link-color-rgb: 188.5145454545, 14.7854545455, 26.7986363636;
@@ -111,6 +117,7 @@
   --ag-primary-subtle: rgb(217.4, 160.6918032787, 236.5081967213);
   --ag-on-primary: #ffffff;
   --ag-on-primary-subtle: rgb(94.8, 23.3114754098, 118.8885245902);
+  --ag-primary-chiaro: rgb(208.9, 139.3721311475, 232.3278688525);
   --ag-logo-filter: none;
   --cui-link-color: rgb(94.8, 23.3114754098, 118.8885245902);
   --cui-link-color-rgb: 94.8, 23.3114754098, 118.8885245902;
@@ -128,6 +135,7 @@
   --ag-primary-subtle: rgb(180.45, 161.4321428571, 220.7678571429);
   --ag-on-primary: #ffffff;
   --ag-on-primary-subtle: rgb(59.375, 38.1696428571, 104.3303571429);
+  --ag-primary-chiaro: rgb(177.475, 157.6982142857, 219.4017857143);
   --ag-logo-filter: none;
   --cui-link-color: rgb(59.375, 38.1696428571, 104.3303571429);
   --cui-link-color-rgb: 59.375, 38.1696428571, 104.3303571429;
@@ -161,15 +169,121 @@ h1, h2, h3, h4, h5, h6,
   --cui-btn-disabled-color: var(--ag-on-primary);
 }
 
-.btn-outline-primary {
-  --cui-btn-color: var(--ag-on-primary-subtle);
-  --cui-btn-border-color: var(--ag-on-primary-subtle);
+.btn.btn-outline-primary {
+  --cui-btn-color: var(--cui-primary-text-emphasis);
+  --cui-btn-border-color: var(--cui-primary-text-emphasis);
   --cui-btn-hover-bg: var(--ag-primary-solid);
   --cui-btn-hover-border-color: var(--ag-primary-solid);
   --cui-btn-hover-color: var(--ag-on-primary);
   --cui-btn-active-bg: var(--ag-primary-solid);
   --cui-btn-active-border-color: var(--ag-primary-solid);
   --cui-btn-active-color: var(--ag-on-primary);
+}
+
+:root {
+  --ag-success-testo: rgb(21.7897297297, 127.5102702703, 50.0356756757);
+  --ag-info-testo: rgb(0, 107.1, 214.2);
+  --ag-warning-testo: rgb(143.91, 99.63, 3.69);
+  --ag-danger-testo: rgb(213.4363636364, 32.2636363636, 32.2636363636);
+}
+
+[data-coreui-theme=dark], .sidebar-dark, .bg-dark, .text-bg-dark, .dropdown-menu-dark, .ag-hero--dark, .footer-agesci {
+  --ag-success-testo: rgb(32.9545945946, 192.8454054054, 75.6735135135);
+  --ag-info-testo: rgb(86.7, 170.85, 255);
+  --ag-warning-testo: #f9b115;
+  --ag-danger-testo: rgb(237.0363636364, 136.1636363636, 136.1636363636);
+}
+
+:is(.bg-dark, .ag-hero--dark, .footer-agesci) :is(.card, .alert, .modal-content, .dropdown-menu, .bg-white, .bg-light, .bg-body):not(.bg-dark, .text-bg-dark, .dropdown-menu-dark, [data-coreui-theme=dark] *) {
+  --ag-success-testo: rgb(21.7897297297, 127.5102702703, 50.0356756757);
+  --ag-info-testo: rgb(0, 107.1, 214.2);
+  --ag-warning-testo: rgb(143.91, 99.63, 3.69);
+  --ag-danger-testo: rgb(213.4363636364, 32.2636363636, 32.2636363636);
+}
+
+.btn.btn-outline-success,
+.btn.btn-ghost-success {
+  --cui-btn-color: var(--ag-success-testo);
+}
+
+.chip-outline.chip-success {
+  --cui-chip-color: var(--ag-success-testo);
+}
+
+.text-success,
+.link-success,
+.link-success:is(:hover, :focus) {
+  color: var(--ag-success-testo) !important;
+}
+
+.badge.bg-success {
+  --cui-badge-color: #1a1a1a;
+}
+
+.btn.btn-outline-info,
+.btn.btn-ghost-info {
+  --cui-btn-color: var(--ag-info-testo);
+}
+
+.chip-outline.chip-info {
+  --cui-chip-color: var(--ag-info-testo);
+}
+
+.text-info,
+.link-info,
+.link-info:is(:hover, :focus) {
+  color: var(--ag-info-testo) !important;
+}
+
+.badge.bg-info {
+  --cui-badge-color: #1a1a1a;
+}
+
+.btn.btn-outline-warning,
+.btn.btn-ghost-warning {
+  --cui-btn-color: var(--ag-warning-testo);
+}
+
+.chip-outline.chip-warning {
+  --cui-chip-color: var(--ag-warning-testo);
+}
+
+.text-warning,
+.link-warning,
+.link-warning:is(:hover, :focus) {
+  color: var(--ag-warning-testo) !important;
+}
+
+.badge.bg-warning {
+  --cui-badge-color: #1a1a1a;
+}
+
+.btn.btn-outline-danger,
+.btn.btn-ghost-danger {
+  --cui-btn-color: var(--ag-danger-testo);
+}
+
+.chip-outline.chip-danger {
+  --cui-chip-color: var(--ag-danger-testo);
+}
+
+.text-danger,
+.link-danger,
+.link-danger:is(:hover, :focus) {
+  color: var(--ag-danger-testo) !important;
+}
+
+.badge.bg-danger {
+  --cui-badge-color: #1a1a1a;
+}
+
+.badge.bg-light {
+  --cui-badge-color: #1a1a1a;
+}
+
+:root, [data-coreui-theme=dark] {
+  --cui-form-valid-color: var(--ag-success-testo);
+  --cui-form-invalid-color: var(--ag-danger-testo);
 }
 
 .navbar-agesci {
@@ -204,9 +318,22 @@ a:hover {
   color: var(--cui-alert-link-color);
 }
 
-.badge.text-bg-primary {
+.text-bg-primary {
   background-color: var(--ag-primary-solid) !important;
   color: var(--ag-on-primary) !important;
+}
+
+.badge.bg-primary {
+  --cui-badge-color: var(--ag-on-primary);
+}
+
+.link-primary,
+.link-primary:is(:hover, :focus) {
+  color: var(--cui-primary-text-emphasis) !important;
+}
+
+:is([class*=bg-ag-], .ag-hero--dark, .ag-jumbotron--primary, .bg-dark, .table-dark, .bg-secondary-subtle, .bg-dark-subtle) a:not([class]) {
+  color: inherit;
 }
 
 .bg-primary {
@@ -526,6 +653,80 @@ a:hover {
 
 .dropdown-menu {
   --cui-dropdown-link-active-color: var(--ag-on-primary);
+}
+
+.nav-underline-border {
+  --cui-nav-underline-border-link-active-color: var(--cui-primary-text-emphasis);
+}
+
+.chip-outline.chip-primary {
+  --cui-chip-color: var(--cui-primary-text-emphasis);
+}
+
+.progress-bar:not([class*=bg-]) {
+  --cui-progress-bar-bg: var(--ag-primary-solid);
+  --cui-progress-bar-color: var(--ag-on-primary);
+  background-color: var(--ag-primary-solid);
+  color: var(--ag-on-primary);
+}
+
+.list-group-item-primary {
+  --cui-list-group-action-color: var(--cui-list-group-color);
+}
+
+.list-group-item-secondary {
+  --cui-list-group-action-color: var(--cui-list-group-color);
+}
+
+.list-group-item-success {
+  --cui-list-group-action-color: var(--cui-list-group-color);
+}
+
+.list-group-item-danger {
+  --cui-list-group-action-color: var(--cui-list-group-color);
+}
+
+.list-group-item-warning {
+  --cui-list-group-action-color: var(--cui-list-group-color);
+}
+
+.list-group-item-info {
+  --cui-list-group-action-color: var(--cui-list-group-color);
+}
+
+.list-group-item-dark {
+  --cui-list-group-action-color: var(--cui-list-group-color);
+}
+
+.list-group-item-primary {
+  --cui-list-group-action-hover-bg: var(--ag-primary-solid);
+  --cui-list-group-action-hover-color: var(--ag-on-primary);
+  --cui-list-group-action-active-bg: var(--ag-primary-solid);
+  --cui-list-group-action-active-color: var(--ag-on-primary);
+}
+
+.dropdown-menu:not(.dropdown-menu-dark) {
+  --cui-dropdown-header-color: var(--cui-secondary-color);
+}
+
+.blockquote-footer {
+  color: var(--cui-secondary-color);
+}
+
+.text-body-tertiary {
+  color: var(--cui-secondary-color) !important;
+}
+
+.chip-clickable.active:hover {
+  opacity: 1;
+}
+
+[data-coreui-theme=dark] {
+  --cui-primary: var(--ag-primary-solid);
+  --cui-primary-text-emphasis: var(--ag-primary-chiaro);
+  --cui-primary-bg-subtle: color-mix(in srgb, var(--ag-primary) 20%, #212631);
+  --cui-link-color: var(--ag-primary-chiaro);
+  --cui-link-hover-color: color-mix(in srgb, var(--ag-primary-chiaro) 80%, white);
 }
 
 .callout-primary {

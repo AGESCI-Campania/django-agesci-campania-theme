@@ -21,6 +21,43 @@
 .nav-pills { --cui-nav-pills-link-active-color: var(--ag-on-primary); }
 .dropdown-menu { --cui-dropdown-link-active-color: var(--ag-on-primary); }
 
+.nav-underline-border { --cui-nav-underline-border-link-active-color: var(--cui-primary-text-emphasis); }
+.chip-outline.chip-primary { --cui-chip-color: var(--cui-primary-text-emphasis); }
+.progress-bar:not([class*="bg-"]) {
+  --cui-progress-bar-bg: var(--ag-primary-solid);
+  --cui-progress-bar-color: var(--ag-on-primary);
+  background-color: var(--ag-primary-solid);
+  color: var(--ag-on-primary);
+}
+
+// Voci di elenco colorate e cliccabili: CoreUI usa il grigio del testo secondario
+@each $stato in (primary, secondary, success, danger, warning, info, dark) {
+  .list-group-item-#{$stato} { --cui-list-group-action-color: var(--cui-list-group-color); }
+}
+.list-group-item-primary {
+  --cui-list-group-action-hover-bg: var(--ag-primary-solid);
+  --cui-list-group-action-hover-color: var(--ag-on-primary);
+  --cui-list-group-action-active-bg: var(--ag-primary-solid);
+  --cui-list-group-action-active-color: var(--ag-on-primary);
+}
+
+// Grigi sotto 4,5:1 sul bianco (4,14; -tertiary 2,21)
+.dropdown-menu:not(.dropdown-menu-dark) { --cui-dropdown-header-color: var(--cui-secondary-color); }
+.blockquote-footer { color: var(--cui-secondary-color); }
+.text-body-tertiary { color: var(--cui-secondary-color) !important; }
+
+// L'opacita' col mouse sopra toglie contrasto al testo (3,75)
+.chip-clickable.active:hover { opacity: 1; }
+
+// Parti scure dentro la pagina chiara: il primario come testo va schiarito
+[data-coreui-theme="dark"] {
+  --cui-primary: var(--ag-primary-solid);
+  --cui-primary-text-emphasis: var(--ag-primary-chiaro);
+  --cui-primary-bg-subtle: color-mix(in srgb, var(--ag-primary) 20%, #212631);
+  --cui-link-color: var(--ag-primary-chiaro);
+  --cui-link-hover-color: color-mix(in srgb, var(--ag-primary-chiaro) 80%, white);
+}
+
 // Callout "primary": bordo sinistro nel colore della branca
 .callout-primary {
   --cui-callout-border-left-color: var(--ag-primary);

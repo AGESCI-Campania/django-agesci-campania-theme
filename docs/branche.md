@@ -55,6 +55,7 @@ Per ogni branca `_branche.scss` genera queste custom properties:
 | `--ag-on-primary` | Colore del testo su `--ag-primary-solid`: bianco, nero per `lc` |
 | `--ag-logo-filter` | Filtro del logo predefinito sul primario: `none`, `brightness(0)` (nero) per `lc` |
 | `--ag-on-primary-subtle` | Colore del testo su `--ag-primary-subtle` e sul bianco: il primario scurito, a parità di tinta, fino ad almeno 4,5:1 (WCAG AA) |
+| `--ag-primary-chiaro` | Il primario schiarito fino a 4,5:1 sui fondi scuri: testo dentro `data-bs-theme="dark"` |
 | `--bs-primary-base`, `--bs-primary-bg` | Token Bootstrap 6 = `--ag-primary-solid` (bottoni solid, controlli) |
 | `--bs-primary-fg`, `--bs-link-color` | Testo e link = `--ag-on-primary-subtle` |
 | `--bs-primary-fg-emphasis` | Come `--bs-primary-fg`, più scuro (`-6%`), per testo enfatizzato |

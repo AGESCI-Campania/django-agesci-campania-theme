@@ -27,10 +27,39 @@ h1, h2, h3, h4, h5, h6,
 // Nessun override: Bootstrap 6 deriva .theme-primary, i link e il focus ring dai
 // token --bs-primary-* generati in _branche.scss.
 
+// Colori di stato di Bootstrap 6 alpha sotto 4,5:1 (success pieno 2,82): gradini
+// piu' scuri della sua stessa scala; il valore per lo scuro resta quello di
+// Bootstrap. Da ricontrollare a ogni nuova alpha.
+:root {
+  --bs-success-fg: light-dark(var(--bs-green-700), var(--bs-green-400));
+  --bs-info-fg: light-dark(var(--bs-cyan-700), var(--bs-cyan-400));
+  --bs-warning-fg: light-dark(var(--bs-yellow-800), var(--bs-yellow-400));
+  --bs-success-bg: var(--bs-green-700);
+  --bs-danger-bg: var(--bs-red-600);
+}
+
+// Da premuti (.active) Bootstrap scurisce anche il testo (R/S 4,07): resta quello
+// pieno. Basta questo selettore, fuori dai @layer; .ag-btn-light (sotto) lo vince.
+.btn-solid[class*="theme-"],
+.btn-outline[class*="theme-"] { --bs-btn-active-color: var(--bs-theme-contrast); }
+
+// Chip col mouse sopra: lo sfondo diventa -bg-muted, piu' intenso (danger 3,85).
+.chip[class*="theme-"]:hover { --bs-theme-fg: var(--bs-theme-fg-emphasis); }
+
 // Gli avvisi di Bootstrap 6 alpha usano --bs-theme-fg, che non arriva a 4,5:1
 // (info 3,12). Si cambia la variabile, non color: cosi' vale anche per i link
 // nell'avviso e le utility fg-* funzionano. Da ricontrollare a ogni nuova alpha.
 .alert[class*="theme-"] { --bs-theme-fg: var(--bs-theme-fg-emphasis); }
+
+// Il piede delle card colorate non segue il testo dell'intestazione (primary 1,59).
+.card[class*="theme-"]:not(.card-subtle) > .card-footer { color: var(--bs-theme-contrast); }
+
+// Barra di avanzamento senza colore proprio: e' primaria, Bootstrap scrive in bianco.
+.progress-bar:not([class*="bg-"]) { --bs-progress-bar-color: var(--ag-on-primary); }
+
+// Link semplici su fondi scuri o colorati: seguono il testo, il colore della branca
+// non si legge (fino a 1,02).
+:is([class*="bg-ag-"], .bg-4, .ag-hero--dark, .ag-jumbotron--primary) a:not([class]) { color: inherit; }
 
 // Bottoni "chiari" per le barre colorate dell'header (ex btn-light / btn-outline-light v5,
 // che Bootstrap 6 non ha). Si combinano con .btn-solid / .btn-outline.
@@ -44,14 +73,15 @@ h1, h2, h3, h4, h5, h6,
   --bs-btn-active-color: #fff;
   --bs-btn-active-border-color: #fff;
 }
-// Sul primario seguono il testo della branca: bianchi, neri per L/C.
+// Sul primario seguono il testo della branca: bianchi, neri per L/C. Il fondo si
+// scurisce, come le voci dell'header: schiarirlo toglierebbe contrasto al bianco.
 :is(.ag-header-top, .navbar-agesci, .ag-sidebar--dark, .ag-hero--primary, .ag-jumbotron--primary) .btn-outline.ag-btn-light {
   --bs-btn-color: var(--ag-on-primary);
   --bs-btn-border-color: color-mix(in srgb, var(--ag-on-primary) 70%, transparent);
-  --bs-btn-hover-bg: color-mix(in srgb, var(--ag-on-primary) 12%, transparent);
+  --bs-btn-hover-bg: rgba(0, 0, 0, .12);
   --bs-btn-hover-color: var(--ag-on-primary);
   --bs-btn-hover-border-color: var(--ag-on-primary);
-  --bs-btn-active-bg: color-mix(in srgb, var(--ag-on-primary) 12%, transparent);
+  --bs-btn-active-bg: rgba(0, 0, 0, .12);
   --bs-btn-active-color: var(--ag-on-primary);
   --bs-btn-active-border-color: var(--ag-on-primary);
 }

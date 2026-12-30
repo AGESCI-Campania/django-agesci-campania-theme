@@ -76,8 +76,22 @@ class ContrastoBrancheTests(SimpleTestCase):
                     self.assertGreaterEqual(self._contrasto(scritta, sfondo), 4.5)
                     self.assertGreaterEqual(self._contrasto(scritta, mouse), 4.5)
                     self.assertGreaterEqual(self._contrasto(scritta, [255, 255, 255]), 4.5)
+                    self.assertGreaterEqual(self._contrasto(scritta, self._rgb("#d9dbde")), 4.5)
+                    scuro = "#323a49" if "coreui" in css else "#2d3136"
+                    self.assertGreaterEqual(self._contrasto(colore("primary-chiaro"), self._rgb(scuro)), 4.5)
                     for fondo in ("primary-solid", "primary-hover", "primary-active"):
                         self.assertGreaterEqual(self._contrasto(colore("on-primary"), colore(fondo)), 4.5, fondo)
+
+
+    def test_testi_di_stato_coreui(self):
+        """--ag-<stato>-testo: prima i valori per i fondi chiari, poi per gli scuri."""
+        for css in self.CSS[2:]:
+            testo = (self.RADICE / css).read_text(encoding="utf-8")
+            for stato in ("success", "info", "warning", "danger"):
+                with self.subTest(css=css, stato=stato):
+                    chiaro, scuro = re.findall(rf"--ag-{stato}-testo:\s*([^;}}]+)", testo)[:2]
+                    self.assertGreaterEqual(self._contrasto(self._rgb(chiaro), self._rgb("#f3f4f7")), 4.5)
+                    self.assertGreaterEqual(self._contrasto(self._rgb(scuro), self._rgb("#323a49")), 4.5)
 
 
 class MessaggiTests(SimpleTestCase):
