@@ -60,10 +60,10 @@ a qualsiasi elemento HTML senza scrivere CSS custom.
 | Classe | Colore di sfondo | Testo automatico |
 |---|---|---|
 | `bg-ag-viola` | `#7A1E99` (viola) | bianco |
-| `bg-ag-azzurro` | `#6689CC` (azzurro) | bianco |
+| `bg-ag-azzurro` | `#6689CC` (azzurro), scurito per il contrasto | bianco |
 | `bg-ag-giallo-lc` | `#F9D616` (giallo L/C) | nero |
-| `bg-ag-verde-eg` | `#3D8E33` (verde E/G) | bianco |
-| `bg-ag-rosso-rs` | `#EF3340` (rosso R/S) | bianco |
+| `bg-ag-verde-eg` | `#3D8E33` (verde E/G), scurito per il contrasto | bianco |
+| `bg-ag-rosso-rs` | `#EF3340` (rosso R/S), scurito per il contrasto | bianco |
 | `bg-ag-giallo-oro` | `#FFCC1E` (giallo oro) | nero |
 | `bg-ag-generico-2` | `#462D7B` (viola indaco) | bianco |
 

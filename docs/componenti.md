@@ -135,7 +135,7 @@ viene popolato. Quando è vuoto (default) il layout rimane a colonna singola.
 
 | `variant` | Sfondo | Uso tipico |
 |---|---|---|
-| `"dark"` (default) | `var(--ag-primary)` — colore branca | App gestionali, dashboard |
+| `"dark"` (default) | `var(--ag-primary-solid)` — colore branca | App gestionali, dashboard |
 | `"light"` | `#f8f9fa` con bordo | Portali pubblici, app chiare |
 
 ### Comportamento collapsibile

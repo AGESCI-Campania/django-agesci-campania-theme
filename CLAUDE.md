@@ -25,6 +25,13 @@ Python (template tag, context processor), immagini e `_palette.scss`, mentre il
   rimappata da `[data-branca]` in `_branche.scss`. L'attributo `data-branca`
   va sul tag `<html>` (vedi `base.html:4`). NON hardcodare colori nei
   componenti — usa `var(--ag-primary)` e derivati.
+- **Fondo pieno con testo sopra: `--ag-primary-solid` + `--ag-on-primary`**, mai `--ag-primary` (colore
+  ufficiale, sotto 4,5:1 col bianco in generico/eg/rs) né `#fff` fisso (per `lc` il testo è nero). Niente
+  `opacity` sui testi. Il logo bianco predefinito diventa nero con `--ag-logo-filter`, scelto dal nome del file.
+- **Su `--ag-primary-subtle` il testo usa `--ag-on-primary-subtle`, mai `--ag-primary`**
+  (contrasto sotto 4,5:1). Il token è calcolato da `leggibile-su()` in `_contrasto.scss` sullo
+  sfondo peggiore (12% di primario sopra, mouse sulla subnav) e verificato sui CSS compilati da
+  `ContrastoBrancheTests`. Attenzione a `opacity` su un antenato: abbassa il contrasto.
 - Il **CSS compilato è committato** (`css/agesci.css` e `css/agesci.min.css`,
   più `coreui/.../css/agesci-coreui(.min).css`). Dopo ogni modifica allo SCSS
   rigeneralo con `npm run build:css` (compila ENTRAMBI i temi) e committa.
@@ -37,8 +44,8 @@ Python (template tag, context processor), immagini e `_palette.scss`, mentre il
   (`coreui/agesci_coreui/templates/agesci_theme/components/…`, `…/forms/…`,
   `django/forms/…`, `allauth/…`), del JS dei form (`password-toggle.js`,
   `multiselect-dropdown.js`) e dei partial SCSS (`_prefix` con `cui-`, `_branche`,
-  `_bootstrap-overrides`, `_forms`, `_components`; solo `_palette` è condiviso via
-  `--load-path`). Le copie vincono perché `agesci_coreui` precede `agesci_theme` in
+  `_bootstrap-overrides`, `_forms`, `_components`; solo `_palette` e `_contrasto` sono
+  condivisi via `--load-path`). Le copie vincono perché `agesci_coreui` precede `agesci_theme` in
   `INSTALLED_APPS` (system check `agesci_coreui.E002`: nell'ordine sbagliato non c'è
   errore, escono pagine col markup sbagliato). Nei form CoreUI usa
   `agesci_coreui.forms.AgesciCoreuiFormRenderer`. **Una modifica a un componente va
@@ -215,10 +222,10 @@ npm run watch:css    # ricompila lo SCSS in tempo reale
 `agesci.scss` è solo un entrypoint; l'ordine di inclusione è fisso:
 
 1. `_palette.scss` — variabili Sass `$agesci-*` con i valori Pantone ufficiali
-   (l'unico partial condiviso con CoreUI).
+   (condiviso con CoreUI, come `_contrasto.scss`: funzioni `contrasto()` e `leggibile-su()`).
 2. `_branche.scss` — per ciascuna branca (`@each` + mixin `tema-primario`) genera i
    token Bootstrap 6 `--bs-primary-*` e le `--ag-primary` (e derivati). La funzione
-   `on-color()` sceglie testo nero/bianco in base alla luminosità del primario.
+   `on-color()` sceglie testo nero/bianco in base al contrasto, `pieno()` scurisce il fondo.
 3. `_layout.scss` — layout viewport fisso (≥ 1024px) e `.ag-scroll-area`.
 4. `_bootstrap-overrides.scss` — font, `.ag-btn-light`, navbar-agesci, breadcrumb,
    subnav, footer e utility `bg-ag-*`/`text-ag-*` (il colore dei componenti NON si
@@ -231,7 +238,7 @@ npm run watch:css    # ricompila lo SCSS in tempo reale
 
 `coreui/agesci_coreui/static/agesci_coreui/scss/agesci-coreui.scss` usa
 `_prefix` (default `cui-`), `_branche`, `_bootstrap-overrides`, `_forms`,
-`_components` **propri** (copie BS5 nella stessa cartella), `_palette` dal tema base
+`_components` **propri** (copie BS5 nella stessa cartella), `_palette` e `_contrasto` dal tema base
 (la build passa `--load-path=agesci_theme/static/agesci_theme/scss`) e aggiunge
 `_coreui-layout.scss` e `_coreui-components.scss`.
 

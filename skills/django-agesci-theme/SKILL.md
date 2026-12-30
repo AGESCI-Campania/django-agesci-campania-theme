@@ -54,6 +54,10 @@ Documentazione completa: https://django-agesci-campania-theme.readthedocs.io/it/
 - Con `AGESCI_THEME_HEADER_NAV_OVERFLOW = True` le voci di `header_nav` sono `<li class="nav-item">`, altrimenti non entrano mai nel menu «Altro».
 - Colori: niente esadecimali. Il colore segue la branca (`AGESCI_THEME_BRANCA`: `generico, capi, lc, eg, rs, viola, generico2`, scritta in
   `data-branca` su `<html>`): usa `var(--ag-primary)`, `bg-ag-*`/`text-ag-*` o `theme-primary`.
+  Testo su `--ag-primary-subtle`: `var(--ag-on-primary-subtle)`, mai `var(--ag-primary)` (contrasto insufficiente).
+  Fondo pieno con testo: `var(--ag-primary-solid)` + `color: var(--ag-on-primary)`, mai `#fff` fisso (per `lc` il testo è nero).
+  `var(--ag-primary)` da solo: bordi, icone, decorazioni. Niente `opacity` sui testi. Un logo in `AGESCI_THEME_LOGO_NAVBAR`
+  non viene ricolorato: con `lc` ne serve uno scuro (quello predefinito diventa nero da solo).
 - Il CSS del progetto è fuori dai `@layer` di Bootstrap 6 e li batte: un `display:` incondizionato annulla `d-none`/`lg:d-none`.
 - Tema solo chiaro (`data-bs-theme="light"`). Browser minimi: Chrome/Edge 138, Firefox 147, Safari 26.
   Nei browser non compatibili compare un avviso (`AGESCI_THEME_AVVISO_BROWSER`); NON c'è fallback automatico a Bootstrap 5.
@@ -70,6 +74,13 @@ Widget di `agesci_theme.forms` per i controlli nuovi di Bootstrap 6 (solo tema b
 `PasswordConRobustezza`, `InputConAdorno`, `Combobox`/`ComboboxMultiplo`, `InputChip`/`CampoChip`, `Cursore` (`docs/forms.md`).
 `{% load agesci_tags %}`: `emblema_zona`, `zone_disponibili`, `branca_bg`, `ag_home_url`. CoreUI aggiunge `ag_nav_item`, `ag_nav_title`,
 `ag_callout`, `ag_avatar`, `ag_chip` (`{% load agesci_coreui %}`). Parametri in `docs/templatetags.md` e `docs/componenti.md`.
+
+## Aggiornare alla 3.0.0a6 (CoreUI 0.2.0a5)
+
+Colori corretti per il contrasto. Nel progetto cerca
+`rg -n 'ag-primary\)|ag-primary-(hover|active)\)|text-white|#fff\b|color: *white|AGESCI_THEME_LOGO_NAVBAR' --glob '*.{html,css,scss,py}'` e correggi:
+fondo con testo → `--ag-primary-solid`; testo colorato → `--ag-on-primary-subtle`; bianco fisso sul colore della branca →
+`--ag-on-primary`; con `lc`, logo personalizzato scuro. Poi controlla nel browser.
 
 ## Migrare da 2.x a 3.x
 

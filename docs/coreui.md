@@ -25,7 +25,7 @@ licenza commerciale e non sono inclusi.
 
 | Parte | Origine |
 |---|---|
-| Palette ufficiale (`_palette.scss`) | tema base |
+| Palette ufficiale (`_palette.scss`) e calcolo del contrasto (`_contrasto.scss`) | tema base |
 | Colore per branca (`data-branca`) | **CoreUI**: copia BS5 di `_branche.scss`, ricompilata sulle variabili `--cui-*` |
 | `AgesciCoreuiFormRenderer`, `SelectMultiploADiscesa`, override django-allauth | **CoreUI** (copie BS5 dei template del tema, stesso percorso) |
 | Template tag `agesci_tags` e `agesci_components` (`ag_hero`, `ag_modal_trigger`, …) | tema base (la logica Python); i **template** che renderizzano sono le copie CoreUI, con `data-coreui-*` |

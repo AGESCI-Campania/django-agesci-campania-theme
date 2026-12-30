@@ -47,14 +47,18 @@ Per ogni branca `_branche.scss` genera queste custom properties:
 
 | Variabile | Descrizione |
 |---|---|
-| `--ag-primary` | Colore primario della branca |
-| `--ag-primary-hover` | Versione più scura per hover (`-8% lightness`) |
+| `--ag-primary` | Colore primario ufficiale della branca: bordi, icone, decorazioni |
+| `--ag-primary-solid` | Fondo pieno sotto un testo (`--ag-on-primary`): il primario scurito quanto basta per il contrasto (uguale per `capi`, `viola`, `lc`, `generico2`) |
+| `--ag-primary-hover` | `--ag-primary-solid` più scuro per hover (`-8% lightness`) |
 | `--ag-primary-active` | Versione ancora più scura per stato active (`-14%`) |
 | `--ag-primary-subtle` | Versione molto chiara per sfondi (`+42%`) |
-| `--ag-on-primary` | Colore del testo sul primario (nero o bianco, calcolato automaticamente) |
-| `--bs-primary-base`, `--bs-primary-bg`, `--bs-primary-fg` | Token Bootstrap 6 = colore primario (bottoni solid, link, testo) |
-| `--bs-primary-fg-emphasis` | Primario più scuro (`-20%`) per testo enfatizzato |
-| `--bs-primary-bg-subtle`, `--bs-primary-bg-muted` | Sfondi chiari (`+42%`, `+32%`) per alert, list group |
+| `--ag-on-primary` | Colore del testo su `--ag-primary-solid`: bianco, nero per `lc` |
+| `--ag-logo-filter` | Filtro del logo predefinito sul primario: `none`, `brightness(0)` (nero) per `lc` |
+| `--ag-on-primary-subtle` | Colore del testo su `--ag-primary-subtle` e sul bianco: il primario scurito, a parità di tinta, fino ad almeno 4,5:1 (WCAG AA) |
+| `--bs-primary-base`, `--bs-primary-bg` | Token Bootstrap 6 = `--ag-primary-solid` (bottoni solid, controlli) |
+| `--bs-primary-fg`, `--bs-link-color` | Testo e link = `--ag-on-primary-subtle` |
+| `--bs-primary-fg-emphasis` | Come `--bs-primary-fg`, più scuro (`-6%`), per testo enfatizzato |
+| `--bs-primary-bg-subtle`, `--bs-primary-bg-muted` | Sfondi chiari (`+42%`; il secondo con il 12% di primario sopra) per alert, list group, chip |
 | `--bs-primary-border` | Bordo chiaro (`+18%`) |
 | `--bs-primary-focus-ring` | Focus ring (primario al 50% su bianco) |
 | `--bs-primary-contrast` | Testo sul primario (come `--ag-on-primary`) |
@@ -73,7 +77,7 @@ hardcoded: in questo modo il componente risponde automaticamente alla branca.
 ```css
 /* Nel tuo CSS custom */
 .mio-componente {
-  background-color: var(--ag-primary);
+  background-color: var(--ag-primary-solid);
   color: var(--ag-on-primary);
   border: 2px solid var(--ag-primary-hover);
 }
@@ -86,14 +90,26 @@ hardcoded: in questo modo il componente risponde automaticamente alla branca.
   background-color: var(--ag-primary-subtle);
   border-left: 4px solid var(--ag-primary);
 }
+
+.mio-pannello a {
+  color: var(--ag-on-primary-subtle);
+}
 ```
+
+Su `--ag-primary-subtle` il testo colorato usa `--ag-on-primary-subtle`, mai
+`--ag-primary`: il primario sul suo sfondo chiaro non raggiunge 4,5:1 in quasi
+nessuna branca. Per `lc` il risultato è un marrone oliva: un giallo leggibile sul
+chiaro non esiste.
 
 ---
 
 ## Navbar con branca a colore chiaro
 
-Per la branca `lc` (giallo), il testo bianco della navbar è illeggibile.
-Imposta:
+Per la branca `lc` (giallo) il testo sul primario è nero, calcolato da solo
+(`--ag-on-primary`), e il logo predefinito diventa nero (`--ag-logo-filter`). Un
+logo impostato con `AGESCI_THEME_LOGO_NAVBAR` non viene ricolorato: per `lc` scegline uno scuro.
+
+Per forzare toni scuri nella vecchia navbar resta disponibile:
 
 ```python
 AGESCI_THEME_NAVBAR_TESTO_SCURO = True

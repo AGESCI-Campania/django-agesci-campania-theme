@@ -176,7 +176,7 @@ il partial dedicato:
 {% endblock %}
 ```
 
-`variant` accetta `"dark"` (sfondo `--ag-primary`, default) oppure `"light"`
+`variant` accetta `"dark"` (sfondo `--ag-primary-solid`, default) oppure `"light"`
 (sfondo chiaro con bordo).
 
 ### `sidebar_user`

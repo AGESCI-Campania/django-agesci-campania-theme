@@ -5,6 +5,37 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ---
 
+## [Non rilasciato]
+
+Per il tema e per il pacchetto CoreUI.
+
+### Aggiunto
+
+- **`--ag-on-primary-subtle`**: colore del testo su `--ag-primary-subtle`, calcolato per ogni branca
+  (`_contrasto.scss`) in modo da raggiungere almeno 4,5:1 (WCAG AA). Se nel tuo CSS usi `--ag-primary` come
+  colore di testo su quello sfondo, passa al nuovo token.
+- **`--ag-primary-solid`**: fondo pieno sotto un testo. È il colore della branca, appena più scuro per `generico`, `eg` e
+  `rs`. Nel tuo CSS usalo al posto di `--ag-primary` dove sopra c'è `--ag-on-primary`. `--ag-primary` non cambia.
+
+### Modificato
+
+- **Aspetto di pulsanti, intestazione, sidebar scura e riquadri pieni**: fondo leggermente più scuro per `generico`,
+  `eg` e `rs`; per `lc` testo e logo predefinito **neri** invece che bianchi. Controlla i loghi personalizzati e i testi `#fff` fissi.
+- **Link, pulsanti col solo bordo, accordion, chip e avatar tenui**: testo più scuro, leggibile (per `lc` marrone oliva).
+- Le voci non attive di intestazione e sidebar scura non sono più semitrasparenti.
+- `bg-ag-*` e `text-ag-*` di azzurro, verde e rosso: leggermente più scuri.
+
+### Corretto
+
+- **Contrasto dei testi sullo sfondo chiaro della branca**: percorso, subnav, voci attive della sidebar chiara e
+  del menu mobile, avatar della sidebar chiara, `.ag-feature-icon`; con CoreUI anche chip e altri componenti che usano
+  `--cui-primary-text-emphasis`. Prima il rapporto andava da 1,37 (`lc`) a 4,75. Con `lc` il testo diventa marrone oliva.
+- **Percorso (Bootstrap 6)**: al passaggio del mouse il link si sottolinea, il colore non cambia più.
+- **Titoli di sezione della sidebar CoreUI**: grigio leggibile su chiaro e scuro.
+- **Footer (Bootstrap 6)**: riga del copyright più chiara (era 4,2:1) e link sottolineati dentro la frase.
+
+---
+
 ## [CoreUI 0.2.0a4] — 2026-12-24 (pre-release)
 
 Solo il pacchetto CoreUI: il tema resta alla 3.0.0a5.

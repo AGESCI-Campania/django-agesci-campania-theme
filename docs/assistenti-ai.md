@@ -72,6 +72,11 @@ risultato non dà errori ma esce rotto (classi che non fanno nulla, modal che no
 - Il colore dipende dalla branca (`AGESCI_THEME_BRANCA`: `generico`, `capi`, `lc`, `eg`, `rs`, `viola`, `generico2`)
   tramite `data-branca` su `<html>`. **Non scrivere colori esadecimali**: usa `var(--ag-primary)` e derivati,
   le utility `bg-ag-*` / `text-ag-*` o le classi `theme-primary`. La palette è ufficiale (Manuale Immagine Coordinata 2011).
+- Testo colorato su `--ag-primary-subtle`: `var(--ag-on-primary-subtle)`, mai `var(--ag-primary)` (contrasto insufficiente).
+- Fondo pieno con testo: `background-color: var(--ag-primary-solid); color: var(--ag-on-primary)`, mai `#fff` fisso (per `lc` il testo è nero).
+- `--ag-primary` da solo va bene per bordi, icone e decorazioni, non per testi né per fondi con testo. Niente `opacity` sui testi.
+- Logo sul primario: quello predefinito diventa nero da solo per `lc`; un logo impostato con `AGESCI_THEME_LOGO_NAVBAR` non viene
+  ricolorato, quindi con `lc` ne serve uno scuro.
 - Il CSS del tema è fuori dai `@layer` di Bootstrap 6, quindi vince sulle sue regole normali: un `display:` incondizionato
   nel tuo CSS batte `d-none` e `lg:d-none`. Dichiaralo solo nella media query in cui serve.
 - Il tema è solo chiaro: `<html data-bs-theme="light">`.
@@ -90,6 +95,20 @@ slider usa i widget di `agesci_theme.forms` (`SelettoreData`, `CodiceOTP`, `Pass
 `Combobox`/`ComboboxMultiplo`, `InputChip`/`CampoChip`, `Cursore`) invece di scrivere a mano il markup Bootstrap 6.
 Sono solo per il tema Bootstrap 6: vedi [Form e validazione](forms.md#widget-dei-componenti-form-di-bootstrap-6).
 Con `AGESCI_THEME_HEADER_NAV_OVERFLOW = True` le voci di `header_nav` devono essere `<li class="nav-item">`.
+
+## Per chi aggiorna alla 3.0.0a6 (CoreUI 0.2.0a5)
+
+I colori dei testi sono stati corretti per il contrasto (WCAG AA, 4,5:1). Cerca nei template e nel CSS del progetto:
+
+```bash
+rg -n 'ag-primary\)|ag-primary-(hover|active)\)|text-white|#fff\b|color: *white|AGESCI_THEME_LOGO_NAVBAR' --glob '*.{html,css,scss,py}'
+```
+
+- `background-color: var(--ag-primary)` con testo sopra → `var(--ag-primary-solid)`.
+- `color: var(--ag-primary)`, `-hover` o `-active` usati come testo → `var(--ag-on-primary-subtle)`.
+- `#fff`, `white` o `text-white` sul colore della branca → `var(--ag-on-primary)`.
+- Logo personalizzato e branca `lc` → controlla che sia scuro.
+- Guarda le pagine nel browser: il fondo di pulsanti e barre è più scuro per `generico`, `eg` e `rs`.
 
 ## Per chi aggiorna da una 2.x
 

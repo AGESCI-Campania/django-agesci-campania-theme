@@ -194,7 +194,7 @@ Jumbotron (rimosso da Bootstrap 6, riproposto come componente custom).
 | `variant` | Sfondo |
 |---|---|
 | `""` (default) | `--ag-primary-subtle` |
-| `"primary"` | `--ag-primary` |
+| `"primary"` | `--ag-primary-solid` |
 
 ```django
 {% ag_jumbotron title="Unisciti a noi" lead="Entra nel movimento scout più grande d'Italia."

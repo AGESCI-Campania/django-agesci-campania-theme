@@ -8,6 +8,7 @@
 @use "sass:math";
 @use "sass:map";
 @use "palette" as p;
+@use "contrasto" as k;
 @use "prefix" as pf;
 
 // Mappa: nome ambito -> colore dominante
@@ -29,28 +30,46 @@ $branche: (
   @return color.change($c, $lightness: math.min($l + $quanto, 95%), $space: hsl);
 }
 
-// Funzione: restituisce un colore di testo leggibile sul primario
+// Funzione: colore di testo sul primario. Bianco, salvo sui colori cosi' chiari
+// (giallo L/C) che il bianco non arriva nemmeno a 3:1.
 @function on-color($c) {
-  @if (color.channel($c, "lightness", $space: hsl) > 62%) {
+  @if (k.contrasto($c, p.$agesci-bianco) < 3) {
     @return p.$agesci-nero;
   }
   @return p.$agesci-bianco;
 }
 
+// Funzione: il primario come fondo di un testo, scurito quanto basta perche'
+// on-color() si legga. 4.9 e non 4.6: Bootstrap 6 attenua il testo dei bottoni
+// al passaggio del mouse e al clic.
+@function pieno($c) {
+  @return k.leggibile-su($c, on-color($c), 4.9);
+}
+
 // Genera le variabili tematiche per un dato colore primario
 @mixin tema-primario($primario) {
-  --#{pf.$prefix}primary: #{$primario};
+  $pieno: pieno($primario);
+  // Testo sul primario chiaro (e sul bianco). Lo sfondo peggiore e' il passaggio
+  // del mouse nella subnav: 12% di primario sopra --ag-primary-subtle.
+  $testo: k.leggibile-su($primario, color.mix($primario, schiarisci($primario, 42%), 12%));
+
+  --#{pf.$prefix}primary: #{$pieno};
   --#{pf.$prefix}primary-rgb: #{color.channel($primario, "red", $space: rgb)}, #{color.channel($primario, "green", $space: rgb)}, #{color.channel($primario, "blue", $space: rgb)};
 
   --ag-primary: #{$primario};
-  --ag-primary-hover: #{color.adjust($primario, $lightness: -8%)};
-  --ag-primary-active: #{color.adjust($primario, $lightness: -14%)};
+  --ag-primary-solid: #{$pieno};
+  --ag-primary-hover: #{color.adjust($pieno, $lightness: -8%)};
+  --ag-primary-active: #{color.adjust($pieno, $lightness: -14%)};
   --ag-primary-subtle: #{schiarisci($primario, 42%)};
   --ag-on-primary: #{on-color($primario)};
+  --ag-on-primary-subtle: #{$testo};
+  // Il logo predefinito e' bianco: dove il testo e' nero diventa nero anche lui.
+  --ag-logo-filter: none;
+  @if on-color($primario) != p.$agesci-bianco { --ag-logo-filter: brightness(0); }
 
-  --#{pf.$prefix}link-color: #{$primario};
-  --#{pf.$prefix}link-color-rgb: #{color.channel($primario, "red", $space: rgb)}, #{color.channel($primario, "green", $space: rgb)}, #{color.channel($primario, "blue", $space: rgb)};
-  --#{pf.$prefix}link-hover-color: #{color.adjust($primario, $lightness: -12%)};
+  --#{pf.$prefix}link-color: #{$testo};
+  --#{pf.$prefix}link-color-rgb: #{color.channel($testo, "red", $space: rgb)}, #{color.channel($testo, "green", $space: rgb)}, #{color.channel($testo, "blue", $space: rgb)};
+  --#{pf.$prefix}link-hover-color: #{color.adjust($testo, $lightness: -8%)};
 
   --#{pf.$prefix}btn-focus-shadow-rgb: #{color.channel($primario, "red", $space: rgb)}, #{color.channel($primario, "green", $space: rgb)}, #{color.channel($primario, "blue", $space: rgb)};
 }

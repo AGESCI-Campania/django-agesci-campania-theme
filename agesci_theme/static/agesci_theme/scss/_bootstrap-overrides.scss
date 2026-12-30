@@ -7,6 +7,7 @@
 //  viewport fisso sta in _layout.scss.
 // =============================================================
 @use "palette" as p;
+@use "contrasto" as k;
 
 // --- Tipografia --------------------------------------------------------------
 $ag-font-sans: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -38,6 +39,17 @@ h1, h2, h3, h4, h5, h6,
   --bs-btn-active-color: #fff;
   --bs-btn-active-border-color: #fff;
 }
+// Sul primario seguono il testo della branca: bianchi, neri per L/C.
+:is(.ag-header-top, .navbar-agesci, .ag-sidebar--dark, .ag-hero--primary, .ag-jumbotron--primary) .btn-outline.ag-btn-light {
+  --bs-btn-color: var(--ag-on-primary);
+  --bs-btn-border-color: color-mix(in srgb, var(--ag-on-primary) 70%, transparent);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--ag-on-primary) 12%, transparent);
+  --bs-btn-hover-color: var(--ag-on-primary);
+  --bs-btn-hover-border-color: var(--ag-on-primary);
+  --bs-btn-active-bg: color-mix(in srgb, var(--ag-on-primary) 12%, transparent);
+  --bs-btn-active-color: var(--ag-on-primary);
+  --bs-btn-active-border-color: var(--ag-on-primary);
+}
 .btn-solid.ag-btn-light {
   --bs-btn-bg: #fff;
   --bs-btn-color: #{p.$agesci-grigio-scuro};
@@ -52,13 +64,13 @@ h1, h2, h3, h4, h5, h6,
 
 // --- Navbar di brand ---------------------------------------------------------
 .navbar-agesci {
-  background-color: var(--ag-primary);
-  --bs-navbar-color: rgba(255, 255, 255, .85);
-  --bs-navbar-hover-color: #fff;
-  --bs-navbar-active-color: #fff;
-  --bs-navbar-brand-color: #fff;
-  --bs-navbar-brand-hover-color: #fff;
-  --bs-navbar-toggler-border-color: rgba(255, 255, 255, .3);
+  background-color: var(--ag-primary-solid);
+  --bs-navbar-color: var(--ag-on-primary);
+  --bs-navbar-hover-color: var(--ag-on-primary);
+  --bs-navbar-active-color: var(--ag-on-primary);
+  --bs-navbar-brand-color: var(--ag-on-primary);
+  --bs-navbar-brand-hover-color: var(--ag-on-primary);
+  --bs-navbar-toggler-border-color: color-mix(in srgb, var(--ag-on-primary) 30%, transparent);
 
   // se la branca e' chiara (es. LC giallo) il testo bianco e' illeggibile:
   // si usa .navbar-agesci.ag-navbar--testo-scuro (partial navbar.html, setting
@@ -84,13 +96,15 @@ h1, h2, h3, h4, h5, h6,
   border-bottom: 1px solid rgba(0, 0, 0, .06);
 
   .breadcrumb {
-    --bs-breadcrumb-divider-color: var(--ag-primary);
-    --bs-breadcrumb-link-color: var(--ag-primary);
-    --bs-breadcrumb-link-hover-color: var(--ag-primary-hover);
+    --bs-breadcrumb-divider-color: var(--ag-on-primary-subtle);
+    --bs-breadcrumb-link-color: var(--ag-on-primary-subtle);
+    --bs-breadcrumb-link-hover-color: var(--ag-on-primary-subtle);
     --bs-breadcrumb-link-hover-bg: transparent;
-    --bs-breadcrumb-link-active-color: var(--ag-primary);
+    --bs-breadcrumb-link-active-color: var(--ag-on-primary-subtle);
   }
   .breadcrumb-link.active { font-weight: 600; }
+  // Il colore non cambia al passaggio del mouse: lo segnala la sottolineatura.
+  a.breadcrumb-link:hover { text-decoration: underline; }
 }
 
 // --- Subnav secondaria -------------------------------------------------------
@@ -99,11 +113,11 @@ h1, h2, h3, h4, h5, h6,
   border-bottom: 1px solid rgba(0, 0, 0, .08);
 
   .nav-link {
-    color: var(--ag-primary);
+    color: var(--ag-on-primary-subtle);
     border-radius: .375rem;
 
-    &:hover { background-color: color-mix(in srgb, var(--ag-primary) 12%, transparent); color: var(--ag-primary); }
-    &.active { background-color: var(--ag-primary); color: var(--ag-on-primary); }
+    &:hover { background-color: color-mix(in srgb, var(--ag-primary) 12%, transparent); color: var(--ag-on-primary-subtle); }
+    &.active { background-color: var(--ag-primary-solid); color: var(--ag-on-primary); }
   }
 }
 
@@ -118,16 +132,17 @@ h1, h2, h3, h4, h5, h6,
 }
 
 // --- Utility palette (classi dirette ai colori del manuale) -----------------
+// Azzurro, verde e rosso sono scuriti quanto basta per 4,5:1 col bianco.
 .bg-ag-viola      { background-color: p.$agesci-viola !important;     color: #fff; }
-.bg-ag-azzurro    { background-color: p.$agesci-azzurro !important;   color: #fff; }
+.bg-ag-azzurro    { background-color: k.leggibile-su(p.$agesci-azzurro, #fff, 4.9) !important;   color: #fff; }
 .bg-ag-giallo-lc  { background-color: p.$agesci-giallo-lc !important; color: p.$agesci-nero; }
-.bg-ag-verde-eg   { background-color: p.$agesci-verde-eg !important;  color: #fff; }
-.bg-ag-rosso-rs   { background-color: p.$agesci-rosso-rs !important;  color: #fff; }
+.bg-ag-verde-eg   { background-color: k.leggibile-su(p.$agesci-verde-eg, #fff, 4.9) !important;  color: #fff; }
+.bg-ag-rosso-rs   { background-color: k.leggibile-su(p.$agesci-rosso-rs, #fff, 4.9) !important;  color: #fff; }
 .bg-ag-giallo-oro { background-color: p.$agesci-giallo-oro !important;color: p.$agesci-nero; }
 .bg-ag-generico-2 { background-color: p.$agesci-generico-2 !important; color: #fff; }
 
 .text-ag-viola    { color: p.$agesci-viola !important; }
-.text-ag-azzurro  { color: p.$agesci-azzurro !important; }
-.text-ag-verde-eg { color: p.$agesci-verde-eg !important; }
-.text-ag-rosso-rs { color: p.$agesci-rosso-rs !important; }
+.text-ag-azzurro  { color: k.leggibile-su(p.$agesci-azzurro, #fff, 4.9) !important; }
+.text-ag-verde-eg { color: k.leggibile-su(p.$agesci-verde-eg, #fff, 4.9) !important; }
+.text-ag-rosso-rs { color: k.leggibile-su(p.$agesci-rosso-rs, #fff, 4.9) !important; }
 .text-ag-generico-2 { color: p.$agesci-generico-2 !important; }

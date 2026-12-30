@@ -4,7 +4,10 @@ Girano sia col tema Bootstrap 6 sia con CoreUI:
     uv run python example_project/manage.py test app
     uv run python example_project/manage.py test app --settings=config.settings_coreui
 """
-from django.test import TestCase, override_settings
+import re
+from pathlib import Path
+
+from django.test import SimpleTestCase, TestCase, override_settings
 
 from agesci_theme.context_processors import BRANCHE_VALIDE
 
@@ -29,6 +32,52 @@ class PagineDemoTests(TestCase):
         r = self.client.post("/accounts/login/", {"login": "x@example.com", "password": "sbagliata"})
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, "alert")
+
+
+class ContrastoBrancheTests(SimpleTestCase):
+    """Nei CSS compilati i testi della branca si leggono (WCAG 1.4.3, 4,5:1):
+    --ag-on-primary-subtle sul bianco e su --ag-primary-subtle, anche col 12% di
+    primario sopra (mouse sulla subnav); --ag-on-primary sui fondi pieni."""
+
+    RADICE = Path(__file__).resolve().parents[2]
+    CSS = [
+        "agesci_theme/static/agesci_theme/css/agesci.css",
+        "agesci_theme/static/agesci_theme/css/agesci.min.css",
+        "coreui/agesci_coreui/static/agesci_coreui/css/agesci-coreui.css",
+        "coreui/agesci_coreui/static/agesci_coreui/css/agesci-coreui.min.css",
+    ]
+
+    @staticmethod
+    def _rgb(valore):
+        if valore.startswith("#"):
+            cifre = valore[1:] if len(valore) == 7 else "".join(c * 2 for c in valore[1:])
+            return [int(cifre[i:i + 2], 16) for i in (0, 2, 4)]
+        return [float(n) for n in re.fullmatch(r"rgb\((.+)\)", valore)[1].split(",")]
+
+    @staticmethod
+    def _contrasto(a, b):
+        def luminanza(rgb):
+            r, g, b = (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in (c / 255 for c in rgb))
+            return .2126 * r + .7152 * g + .0722 * b
+
+        chiaro, scuro = sorted((luminanza(a), luminanza(b)), reverse=True)
+        return (chiaro + .05) / (scuro + .05)
+
+    def test_testi_della_branca(self):
+        for css in self.CSS:
+            testo = (self.RADICE / css).read_text(encoding="utf-8")
+            for branca in sorted(BRANCHE_VALIDE):
+                with self.subTest(css=css, branca=branca):
+                    blocco = re.search(rf'\[data-branca="?{branca}"?\]\s*{{([^}}]*)}}', testo)[1]
+                    colori = dict(re.findall(r"(--ag-[\w-]+):\s*([^;]+)", blocco))
+                    colore = lambda nome: self._rgb(colori[f"--ag-{nome}"])
+                    primario, sfondo, scritta = colore("primary"), colore("primary-subtle"), colore("on-primary-subtle")
+                    mouse = [.12 * p + .88 * s for p, s in zip(primario, sfondo)]
+                    self.assertGreaterEqual(self._contrasto(scritta, sfondo), 4.5)
+                    self.assertGreaterEqual(self._contrasto(scritta, mouse), 4.5)
+                    self.assertGreaterEqual(self._contrasto(scritta, [255, 255, 255]), 4.5)
+                    for fondo in ("primary-solid", "primary-hover", "primary-active"):
+                        self.assertGreaterEqual(self._contrasto(colore("on-primary"), colore(fondo)), 4.5, fondo)
 
 
 class AvvisoBrowserTests(TestCase):

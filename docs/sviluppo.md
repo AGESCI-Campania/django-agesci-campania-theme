@@ -41,6 +41,7 @@ L'entrypoint è `agesci.scss`, che include i file nell'ordine fisso seguente:
 ```
 agesci.scss
 ├── _palette.scss              ← variabili $agesci-* (Pantone ufficiali)
+├── _contrasto.scss            ← contrasto() e leggibile-su(): testo leggibile (WCAG)
 ├── _branche.scss              ← genera i token --bs-primary-* e le --ag-* per branca
 ├── _layout.scss               ← layout viewport fisso (.ag-scroll-area)
 ├── _bootstrap-overrides.scss  ← navbar, breadcrumb, .ag-btn-light, utility palette
@@ -69,7 +70,8 @@ Bootstrap 6 deriva da quei token bottoni `theme-primary`, link e focus ring:
 non servono override per singolo componente.
 
 La funzione `on-color()` calcola automaticamente se il testo sul primario
-deve essere nero o bianco in base alla luminosità HSL (soglia 62%).
+deve essere nero o bianco (nero se il bianco non arriva a 3:1: solo `lc`);
+`pieno()` scurisce il fondo finché quel testo si legge (`--ag-primary-solid`).
 
 ### `_bootstrap-overrides.scss`
 
