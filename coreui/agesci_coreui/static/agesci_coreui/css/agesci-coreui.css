@@ -511,6 +511,18 @@ a:hover {
   color: var(--ag-on-primary);
 }
 
+:is(.ag-hero--primary, .ag-jumbotron--primary) .btn.btn-primary {
+  --cui-btn-bg: var(--ag-on-primary);
+  --cui-btn-color: var(--ag-primary-solid);
+  --cui-btn-border-color: var(--ag-on-primary);
+  --cui-btn-hover-bg: transparent;
+  --cui-btn-hover-color: var(--ag-on-primary);
+  --cui-btn-hover-border-color: var(--ag-on-primary);
+  --cui-btn-active-bg: rgba(0, 0, 0, .12);
+  --cui-btn-active-color: var(--ag-on-primary);
+  --cui-btn-active-border-color: var(--ag-on-primary);
+}
+
 .ag-masonry-grid [data-masonry] {
   transition-duration: 0.3s;
 }
@@ -537,9 +549,8 @@ a:hover {
   will-change: auto;
 }
 
-.sidebar {
+.sidebar-nav {
   --cui-sidebar-nav-link-active-bg: rgba(var(--cui-primary-rgb), .35);
-  --cui-sidebar-nav-link-active-icon-color: var(--ag-primary);
   --cui-sidebar-nav-link-hover-bg: rgba(var(--cui-primary-rgb), .18);
 }
 

@@ -15,14 +15,15 @@
 }
 
 // --- Sidebar -----------------------------------------------------------------
-.sidebar {
+// Le variabili vanno su .sidebar-nav, dove CoreUI le dichiara: su .sidebar non
+// avevano effetto e la voce attiva restava grigia.
+.sidebar-nav {
   --cui-sidebar-nav-link-active-bg: rgba(var(--cui-primary-rgb), .35);
-  --cui-sidebar-nav-link-active-icon-color: var(--ag-primary);
   --cui-sidebar-nav-link-hover-bg: rgba(var(--cui-primary-rgb), .18);
 }
 
 // Titoli di sezione: il default (--cui-tertiary-color) non arriva a 4,5:1 ne'
-// sul chiaro ne' sullo scuro. Va su .sidebar-nav, dove CoreUI dichiara la variabile.
+// sul chiaro ne' sullo scuro.
 .sidebar-nav { --cui-sidebar-nav-title-color: #{p.$agesci-grigio}; }
 .sidebar-dark .sidebar-nav { --cui-sidebar-nav-title-color: rgba(255, 255, 255, .7); }
 

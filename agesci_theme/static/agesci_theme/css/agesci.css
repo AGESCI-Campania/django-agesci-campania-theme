@@ -896,6 +896,18 @@ h1, h2, h3, h4, h5, h6,
   color: var(--ag-on-primary);
 }
 
+:is(.ag-hero--primary, .ag-jumbotron--primary) .btn-solid.theme-primary {
+  --bs-btn-bg: var(--ag-on-primary);
+  --bs-btn-color: var(--ag-primary-solid);
+  --bs-btn-border-color: var(--ag-on-primary);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-color: var(--ag-on-primary);
+  --bs-btn-hover-border-color: var(--ag-on-primary);
+  --bs-btn-active-bg: rgba(0, 0, 0, .12);
+  --bs-btn-active-color: var(--ag-on-primary);
+  --bs-btn-active-border-color: var(--ag-on-primary);
+}
+
 .ag-masonry-grid [data-masonry] {
   transition-duration: 0.3s;
 }

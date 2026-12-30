@@ -51,6 +51,20 @@
   }
 }
 
+// Il bottone primario sul primario non si distinguerebbe dal fondo: colori invertiti
+// (bianco col testo della branca; nero col testo giallo per L/C).
+:is(.ag-hero--primary, .ag-jumbotron--primary) .btn-solid.theme-primary {
+  --bs-btn-bg: var(--ag-on-primary);
+  --bs-btn-color: var(--ag-primary-solid);
+  --bs-btn-border-color: var(--ag-on-primary);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-color: var(--ag-on-primary);
+  --bs-btn-hover-border-color: var(--ag-on-primary);
+  --bs-btn-active-bg: rgba(0, 0, 0, .12);
+  --bs-btn-active-color: var(--ag-on-primary);
+  --bs-btn-active-border-color: var(--ag-on-primary);
+}
+
 // ── Masonry ───────────────────────────────────────────────────────────────────
 .ag-masonry-grid {
   [data-masonry] { transition-duration: .3s; }

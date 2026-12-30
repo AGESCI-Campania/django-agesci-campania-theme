@@ -5,6 +5,17 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ---
 
+## [3.0.0a9] e [CoreUI 0.2.0a8] — 2026-12-30 (pre-release)
+
+### Corretto
+
+- **Pulsante primario in `ag-hero--primary` e `ag-jumbotron--primary`** (entrambi i temi, anche `cta_text` di `{% ag_hero %}` e
+  `{% ag_jumbotron %}`): aveva lo stesso colore del fondo. Ora i colori sono invertiti: bianco col testo della branca, nero col testo
+  giallo per L/C.
+- **CoreUI, barra laterale**: lo sfondo della voce attiva e di quella col mouse sopra segue la branca (prima restava grigio).
+
+---
+
 ## [3.0.0a8] e [CoreUI 0.2.0a7] — 2026-12-30 (pre-release)
 
 Verifica generale della leggibilità (WCAG AA, 4,5:1) di tutti i componenti dei due temi, in tutte le branche, anche col mouse sopra,
