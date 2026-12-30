@@ -195,6 +195,10 @@ h1, h2, h3, h4, h5, h6,
   font-weight: 700;
 }
 
+.alert[class*=theme-] {
+  --bs-theme-fg: var(--bs-theme-fg-emphasis);
+}
+
 .btn-outline.ag-btn-light {
   --bs-btn-color: #fff;
   --bs-btn-border-color: rgba(255, 255, 255, .7);

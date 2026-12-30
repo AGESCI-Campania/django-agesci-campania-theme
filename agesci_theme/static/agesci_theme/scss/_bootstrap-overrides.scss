@@ -27,6 +27,11 @@ h1, h2, h3, h4, h5, h6,
 // Nessun override: Bootstrap 6 deriva .theme-primary, i link e il focus ring dai
 // token --bs-primary-* generati in _branche.scss.
 
+// Gli avvisi di Bootstrap 6 alpha usano --bs-theme-fg, che non arriva a 4,5:1
+// (info 3,12). Si cambia la variabile, non color: cosi' vale anche per i link
+// nell'avviso e le utility fg-* funzionano. Da ricontrollare a ogni nuova alpha.
+.alert[class*="theme-"] { --bs-theme-fg: var(--bs-theme-fg-emphasis); }
+
 // Bottoni "chiari" per le barre colorate dell'header (ex btn-light / btn-outline-light v5,
 // che Bootstrap 6 non ha). Si combinano con .btn-solid / .btn-outline.
 .btn-outline.ag-btn-light {

@@ -74,13 +74,13 @@ Alla creazione della release, GitHub Actions eseguirà automaticamente
 ### Pre-release (serie 3.x su Bootstrap 6 alpha)
 
 Finché Bootstrap 6 è in alpha il tema viene rilasciato come **pre-release PEP 440**
-(`3.0.0a1`, `3.0.0a2`, `3.0.0a3`, `3.0.0a4`, `3.0.0a5`, `3.0.0a6`, … poi `b`, `rc`, e `3.0.0` quando Bootstrap 6 è stabile):
+(`3.0.0a1`, `3.0.0a2`, `3.0.0a3`, `3.0.0a4`, `3.0.0a5`, `3.0.0a6`, `3.0.0a7`, … poi `b`, `rc`, e `3.0.0` quando Bootstrap 6 è stabile):
 
 ```bash
-# versione in pyproject.toml: "3.0.0a6"  (CoreUI: "0.2.0a5" in coreui/pyproject.toml)
-git tag v3.0.0a6                          # tema Bootstrap; per CoreUI: coreui-v0.2.0a5
-git push origin v3.0.0a6
-gh release create v3.0.0a6 --verify-tag --prerelease --title "v3.0.0a6" --notes "Pre-release: Bootstrap 6.0.0-alpha.2"
+# versione in pyproject.toml: "3.0.0a7"  (CoreUI: "0.2.0a6" in coreui/pyproject.toml)
+git tag v3.0.0a7                          # tema Bootstrap; per CoreUI: coreui-v0.2.0a6
+git push origin v3.0.0a7
+gh release create v3.0.0a7 --verify-tag --prerelease --title "v3.0.0a7" --notes "Pre-release: Bootstrap 6.0.0-alpha.2"
 ```
 
 - Si rilascia da `main` (Bootstrap 6). Le correzioni alla serie 2.x (Bootstrap 5) si fanno nel branch
@@ -92,7 +92,7 @@ gh release create v3.0.0a6 --verify-tag --prerelease --title "v3.0.0a6" --notes 
 - Ad ogni nuova alpha di Bootstrap 6: rileggere `https://getbootstrap.com/llms.txt` e la guida di migrazione
   ufficiale, aggiornare versione e hash SRI in `base.html` (blocchi `bootstrap_css` / `bootstrap_js`) e
   ripetere la verifica nel browser (vedi `docs/sviluppo.md`).
-- Il pacchetto CoreUI `0.2.0a5` richiede `django-agesci-campania-theme>=3.0.0a1`: pubblica prima il tema.
+- Il pacchetto CoreUI `0.2.0a6` richiede `django-agesci-campania-theme>=3.0.0a1`: pubblica prima il tema.
 
 ---
 

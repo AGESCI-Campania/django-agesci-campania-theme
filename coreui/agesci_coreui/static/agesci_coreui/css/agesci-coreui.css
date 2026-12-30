@@ -200,6 +200,10 @@ a:hover {
   color: var(--cui-link-hover-color);
 }
 
+.alert a:not(.btn) {
+  color: var(--cui-alert-link-color);
+}
+
 .badge.text-bg-primary {
   background-color: var(--ag-primary-solid) !important;
   color: var(--ag-on-primary) !important;

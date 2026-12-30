@@ -80,6 +80,32 @@ class ContrastoBrancheTests(SimpleTestCase):
                         self.assertGreaterEqual(self._contrasto(colore("on-primary"), colore(fondo)), 4.5, fondo)
 
 
+class MessaggiTests(SimpleTestCase):
+    """I livelli di Django diventano classi che il framework conosce (error → danger)."""
+
+    def test_classi_dei_messaggi(self):
+        from django.apps import apps
+        from django.contrib.messages import constants
+        from django.contrib.messages.storage.base import Message
+        from django.template.loader import render_to_string
+
+        from agesci_theme.context_processors import agesci_theme
+
+        coreui = apps.is_installed("agesci_coreui")
+        template, prefisso = ("agesci_coreui/base.html", "alert-") if coreui else ("agesci_theme/base.html", "theme-")
+        for livello, classe in (
+            (constants.DEBUG, "secondary"),
+            (constants.INFO, "info"),
+            (constants.SUCCESS, "success"),
+            (constants.WARNING, "warning"),
+            (constants.ERROR, "danger"),
+        ):
+            with self.subTest(classe=classe):
+                messaggio = Message(livello, "Prova", extra_tags="mia-classe")
+                html = render_to_string(template, {**agesci_theme(None), "messages": [messaggio]})
+                self.assertIn(f'class="alert {prefisso}{classe} mia-classe', html)
+
+
 class AvvisoBrowserTests(TestCase):
     """Solo tema Bootstrap 6: il base.html di CoreUI non ha l'avviso."""
 

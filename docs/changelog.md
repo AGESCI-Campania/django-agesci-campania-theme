@@ -5,6 +5,18 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ---
 
+## [3.0.0a7] e [CoreUI 0.2.0a6] — 2026-12-30 (pre-release)
+
+### Corretto
+
+- **Contrasto degli avvisi, tema Bootstrap** (`.alert theme-*`, quindi anche messaggi di Django, errori dei form e pagine allauth): testo
+  e link usano `--bs-theme-fg-emphasis`. Con i colori di serie di Bootstrap 6 alpha `info`, `success` e `warning` stavano sotto 4,5:1.
+- **Link negli avvisi, CoreUI**: hanno il colore dell'avviso, non quello della branca (sotto 4,5:1 su alcuni sfondi).
+- **Messaggi di Django, CoreUI**: `error` esce come `alert-danger` e `debug` come `alert-secondary` (prima `alert-error` e
+  `alert-debug`, senza stile). `MESSAGE_TAGS` non serve più; gli `extra_tags` si aggiungono come classi a parte.
+
+---
+
 ## [3.0.0a6] e [CoreUI 0.2.0a5] — 2026-12-30 (pre-release)
 
 Stesse correzioni nel tema e nel pacchetto CoreUI, salvo dove indicato.
