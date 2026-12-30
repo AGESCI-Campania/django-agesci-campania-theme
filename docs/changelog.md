@@ -5,9 +5,9 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ---
 
-## [Non rilasciato]
+## [3.0.0a6] e [CoreUI 0.2.0a5] — 2026-12-30 (pre-release)
 
-Per il tema e per il pacchetto CoreUI.
+Stesse correzioni nel tema e nel pacchetto CoreUI, salvo dove indicato.
 
 ### Aggiunto
 
