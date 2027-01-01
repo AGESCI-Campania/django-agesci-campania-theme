@@ -22,7 +22,7 @@ Questo progetto segue le linee guida delle piattaforme AGESCI Campania. Leggerle
 struttura, stack o rilascio (versione sempre aggiornata):
 <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
 
-- **Linee guida: v1.4** — se la versione pubblicata è più recente, leggere le «Azioni per i progetti» nel suo
+- **Linee guida: v2.0** — se la versione pubblicata è più recente, leggere le «Azioni per i progetti» nel suo
   `CHANGELOG.md` e segnalarle all'utente; non applicarle senza conferma.
 - **Archetipo**: E, libreria (§ 5.3). È il repo proprietario del contratto dell'interfaccia (`llms.txt`, § 0.2).
 - **Ruoli locali comunicati a Timone** (`INTEGRAZIONE-RUOLI.md`, contratto facoltativo): il tema non aderisce, non ha
@@ -34,6 +34,19 @@ struttura, stack o rilascio (versione sempre aggiornata):
 | § | Cosa si fa invece | Perché | Decisione | Approvata da |
 |---|---|---|---|---|
 | 3.2 | nessuna specifica separata: le decisioni stanno in questo file e in `docs/` | libreria, scelte già documentate lì | 2027-01-01 | Andrea Bruno |
+
+## Issue (linee guida § 16)
+
+Obbligatorio dalla messa in produzione, facoltativo prima.
+
+- Una issue per ogni richiesta di modifica o correzione, anche fatta in chat, **prima** di scrivere
+  codice e senza chiedere conferma; se esiste già, usa quella:
+  `gh issue create --project "Segnalazioni AGESCI Campania" --label <bug|richiesta>`, più
+  `sicurezza` se serve.
+- Le issue sono pubbliche: mai dati personali. Vulnerabilità solo in privato, dalla scheda Security.
+- Nei commit `Refs #n`, mai `Fixes #n` o `Closes #n`.
+- Si chiude dopo il rilascio e la verifica di chi l'ha chiesta, con un commento: cosa è cambiato e
+  in quale versione.
 
 ## Cosa NON rompere
 
