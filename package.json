@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "build:vendor": "python3 scripts/copia_vendor.py",
+    "build:npm": "python3 scripts/build_npm.py",
     "build:css": "npm run build:css:bootstrap && npm run build:css:coreui",
     "build:css:bootstrap": "sass agesci_theme/static/agesci_theme/scss/agesci.scss agesci_theme/static/agesci_theme/css/agesci.css --style=expanded --no-source-map && sass agesci_theme/static/agesci_theme/scss/agesci.scss agesci_theme/static/agesci_theme/css/agesci.min.css --style=compressed --no-source-map",
     "build:css:coreui": "sass --load-path=agesci_theme/static/agesci_theme/scss coreui/agesci_coreui/static/agesci_coreui/scss/agesci-coreui.scss coreui/agesci_coreui/static/agesci_coreui/css/agesci-coreui.css --style=expanded --no-source-map && sass --load-path=agesci_theme/static/agesci_theme/scss coreui/agesci_coreui/static/agesci_coreui/scss/agesci-coreui.scss coreui/agesci_coreui/static/agesci_coreui/css/agesci-coreui.min.css --style=compressed --no-source-map",

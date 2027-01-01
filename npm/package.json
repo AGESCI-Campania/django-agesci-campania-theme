@@ -1,0 +1,21 @@
+{
+  "name": "@agesci-campania/theme",
+  "description": "Stili del tema AGESCI Campania (Bootstrap 6): partial SCSS con palette ufficiale e colore per branca, emblemi e avviso per i browser vecchi.",
+  "keywords": ["agesci", "scout", "bootstrap", "scss", "theme"],
+  "homepage": "https://django-agesci-campania-theme.readthedocs.io/it/latest/npm.html",
+  "bugs": "https://github.com/AGESCI-Campania/django-agesci-campania-theme/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AGESCI-Campania/django-agesci-campania-theme.git",
+    "directory": "npm"
+  },
+  "license": "MIT",
+  "author": "Andrea Bruno",
+  "sass": "scss/agesci.scss",
+  "sideEffects": ["*.scss", "js/*.js"],
+  "files": ["scss", "img", "js"],
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  }
+}

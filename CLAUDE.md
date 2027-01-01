@@ -136,6 +136,9 @@ sempre.
   generati da `npm run build:vendor` (`scripts/copia_vendor.py`, versioni in `package.json`) e committati: NON modificarli a mano.
   Lo script toglie `sourceMappingURL` (senza la mappa `ManifestStaticFilesStorage` fa fallire `collectstatic`) e scrive `LICENZE.txt`.
   Nei template niente `<script>` o `style=` inline: le app usano una CSP con `'self'`. Verificato da `RisorseLocaliTests`.
+- **Pacchetto npm `@agesci-campania/theme`** (interfacce Vue, `docs/npm.md`): `scripts/build_npm.py` lo costruisce in `build/npm/` da
+  `static/agesci_theme/` e dalla versione di `pyproject.toml`; in `npm/` ci sono solo `package.json` (senza versione) e `README.md`. I
+  partial SCSS sono quindi API pubblica: rinominarne o toglierne uno rompe chi li importa.
 - I tag che mappano varianti v5 passano anche `theme` (`_theme()` in
   `agesci_components.py`: `dark`→`inverse`, `light`→`secondary`; BS6 non ha
   `theme-light`/`theme-dark`) e restano retrocompatibili su `variant`.
@@ -265,7 +268,7 @@ uv build --package django-agesci-campania-theme          # pacchetto Bootstrap
 uv build --package django-agesci-campania-coreui-theme   # pacchetto CoreUI
 ```
 
-Rilascio: tag `vX.Y.Z` → tema Bootstrap, tag `coreui-vX.Y.Z` → tema CoreUI
+Rilascio: tag `vX.Y.Z` → tema Bootstrap (PyPI e npm), tag `coreui-vX.Y.Z` → tema CoreUI
 (stesso `publish.yml`, vedi `PUBLISHING.md`). La 3.x esce come pre-release
 (`v3.0.0a11`, `gh release create --prerelease`) da `main`; la 2.7.x vive nel branch `bootstrap-5`.
 
@@ -275,6 +278,7 @@ Modificare i colori (richiede Node.js):
 npm install
 npm run build:css    # rigenera il CSS di entrambi i temi (da fare prima del commit)
 npm run build:vendor # ricopia Bootstrap, CoreUI, Masonry e font in static/<app>/vendor/ (dopo un cambio di versione)
+npm run build:npm    # prepara il pacchetto npm in build/npm/ (stessi file, stessa versione)
 npm run watch:css    # ricompila lo SCSS in tempo reale
 ```
 

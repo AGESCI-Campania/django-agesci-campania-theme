@@ -91,6 +91,7 @@ layout
 forms
 allauth
 coreui
+npm
 ```
 
 ```{toctree}

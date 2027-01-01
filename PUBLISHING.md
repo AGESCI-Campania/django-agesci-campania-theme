@@ -177,6 +177,45 @@ Build locale: `uv build --package django-agesci-campania-coreui-theme`.
 
 ---
 
+## 5. Pacchetto npm (`@agesci-campania/theme`)
+
+Gli stili del tema Bootstrap escono anche su npm, con la stessa versione (`3.0.0a11` diventa `3.0.0-alpha.11`). `npm run build:npm`
+li prepara in `build/npm/` dai file di `agesci_theme/static/`: non c'è una versione da aggiornare a mano. Ai tag `vX.Y.Z` li pubblica
+il job `publish-npm` di `publish.yml`; i tag `coreui-v…` non lo fanno partire.
+
+Configurazione iniziale, una volta sola e **in quest'ordine**:
+
+1. **Account** su <https://www.npmjs.com/signup>, con la verifica in due passaggi attiva (**Account → Two-Factor Authentication**).
+2. **Organizzazione**: immagine del profilo → **Add an Organization**, nome `agesci-campania`, piano gratuito
+   **Unlimited public packages**. Conviene invitare un secondo proprietario.
+3. **Prima pubblicazione a mano**, dal commit da pubblicare: npm collega GitHub solo a un pacchetto che esiste già.
+
+   ```bash
+   npm login
+   npm run build:npm
+   npm publish ./build/npm --dry-run   # elenca i file senza pubblicare
+   npm publish ./build/npm             # il ./ iniziale serve
+   ```
+
+4. **Ambiente `npm` su GitHub**: **Settings → Environments → New environment**.
+5. **Trusted Publisher**, nella pagina del pacchetto su npm: **Settings → Trusted publishing → GitHub Actions**.
+
+   | Campo | Valore |
+   |---|---|
+   | Organization or user | `AGESCI-Campania` |
+   | Repository | `django-agesci-campania-theme` |
+   | Workflow filename | `publish.yml` |
+   | Environment name | `npm` |
+   | Allowed actions | spuntare anche `npm publish` |
+
+   **Scade dopo 2 giorni** se nel frattempo non pubblica nulla: farlo poco prima di una release.
+6. Dopo la prima release riuscita: **Settings → Publishing access → Require two-factor authentication and disallow tokens**.
+
+Finché Bootstrap 6 è in alpha le pre-release escono con il tag `latest` (`publishConfig` in `npm/package.json`), perché non c'è una
+versione stabile. Dopo la 3.0.0 le pre-release successive dovranno usare `next`.
+
+---
+
 ## Checklist rilascio
 
 - [ ] Versione aggiornata in `pyproject.toml` e nel badge `README.md`
@@ -185,4 +224,4 @@ Build locale: `uv build --package django-agesci-campania-coreui-theme`.
 - [ ] Commit pushato su `main`
 - [ ] Tag `vX.Y.Z` pushato su GitHub
 - [ ] Release GitHub creata → il workflow pubblica automaticamente su PyPI
-- [ ] Verificare lo stato del workflow in **Actions → publish**
+- [ ] Verificare lo stato del workflow in **Actions → publish** (PyPI e npm)

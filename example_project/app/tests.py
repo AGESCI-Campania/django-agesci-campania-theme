@@ -6,6 +6,7 @@ Girano sia col tema Bootstrap 6 sia con CoreUI:
 """
 
 import re
+import runpy
 import tempfile
 from pathlib import Path
 
@@ -323,3 +324,26 @@ class RisorseLocaliTests(TestCase):
         ):
             call_command("collectstatic", interactive=False, verbosity=0)
             self.assertTrue(list(Path(cartella).glob("agesci_theme/vendor/font/font.*.css")))
+
+
+class PacchettoNpmTests(SimpleTestCase):
+    def test_versione_e_contenuto(self):
+        radice = Path(__file__).resolve().parents[2]
+        modulo = runpy.run_path(str(radice / "scripts/build_npm.py"))
+        for pypi, npm in {
+            "3.0.0a11": "3.0.0-alpha.11",
+            "3.0.0b1": "3.0.0-beta.1",
+            "3.0.0rc2": "3.0.0-rc.2",
+            "3.1.0": "3.1.0",
+        }.items():
+            self.assertEqual(modulo["versione_npm"](pypi), npm)
+        with tempfile.TemporaryDirectory() as cartella:
+            uscita = Path(cartella) / "npm"
+            dati = modulo["costruisci"](uscita)
+            self.assertIn("bootstrap", dati["peerDependencies"])
+            origine = radice / "agesci_theme/static/agesci_theme"
+            for sorgente in (origine / "scss").glob("*.scss"):
+                copia = uscita / "scss" / sorgente.name
+                self.assertEqual(copia.read_bytes(), sorgente.read_bytes())
+            self.assertTrue((uscita / "js/browser-check.js").is_file())
+            self.assertTrue((uscita / "img/EMBLEMA_CAMPANIA_WHITE.svg").is_file())

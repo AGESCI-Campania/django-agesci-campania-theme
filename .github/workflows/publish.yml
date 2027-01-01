@@ -64,6 +64,32 @@ jobs:
       - name: Pubblica su PyPI
         run: uv publish --trusted-publishing automatic
 
+  # Solo per i tag vX.Y.Z: gli stili del tema Bootstrap come pacchetto npm.
+  publish-npm:
+    if: startsWith(github.event.release.tag_name, 'v')
+    needs: build
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write   # Trusted Publishing OIDC, come per PyPI
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24   # il Trusted Publishing richiede npm >= 11.5.1
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Prepara il pacchetto
+        run: npm run build:npm
+
+      - name: Pubblica su npm
+        run: npm publish ./build/npm
+
   build-docs-pdf:
     runs-on: ubuntu-latest
     permissions:

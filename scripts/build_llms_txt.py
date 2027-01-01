@@ -38,6 +38,7 @@ DESCRIZIONI = {
     "forms": "AgesciFormRenderer e validazione dei form",
     "allauth": "override dei template django-allauth",
     "coreui": "tema CoreUI 5 (secondo pacchetto, markup separato)",
+    "npm": "stili del tema come pacchetto npm, per interfacce senza template Django (es. Vue)",
     "palette": "palette ufficiale AGESCI",
     "sviluppo": "per chi modifica il tema (SCSS, layer, build, rilascio)",
     "changelog": "storico delle versioni",

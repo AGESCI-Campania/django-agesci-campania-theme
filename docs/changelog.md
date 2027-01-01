@@ -5,6 +5,16 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ---
 
+## Non ancora pubblicato
+
+### Aggiunto
+
+- **Pacchetto npm `@agesci-campania/theme`**: partial SCSS, immagini e `browser-check.js`, per le interfacce che non usano i template
+  Django, per esempio in Vue ([#17](https://github.com/AGESCI-Campania/django-agesci-campania-theme/issues/17)). Vedi
+  [Interfacce senza template Django](npm.md). Per chi usa il pacchetto Django non cambia nulla.
+
+---
+
 ## [3.0.0a11] e [CoreUI 0.2.0a10] — 2027-01-01 (pre-release)
 
 ### Aggiunto
