@@ -5,7 +5,7 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ---
 
-## Non ancora pubblicato
+## npm 3.0.0-alpha.11 — 2027-01-01 (pre-release)
 
 ### Aggiunto
 

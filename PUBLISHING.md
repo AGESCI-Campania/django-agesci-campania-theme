@@ -197,6 +197,10 @@ Configurazione iniziale, una volta sola e **in quest'ordine**:
    npm publish ./build/npm             # il ./ iniziale serve
    ```
 
+   Via SSH il comando mostra un indirizzo da aprire nel browser del proprio computer: il terminale prosegue da solo dopo la
+   conferma. Per qualche minuto npm può mostrare solo un segnaposto `0.0.0-stage`: non ripubblicare.
+
+   *Passi 1-3 fatti il 2027-01-01 con la `3.0.0-alpha.11`.*
 4. **Ambiente `npm` su GitHub**: **Settings → Environments → New environment**.
 5. **Trusted Publisher**, nella pagina del pacchetto su npm: **Settings → Trusted publishing → GitHub Actions**.
 
