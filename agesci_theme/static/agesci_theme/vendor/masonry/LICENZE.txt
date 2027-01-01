@@ -1,0 +1,4 @@
+masonry-layout 4.2.2 (MIT)
+==========================
+
+Autore: David DeSandro. Licenza MIT: http://desandro.mit-license.org e intestazione del file.

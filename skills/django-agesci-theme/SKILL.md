@@ -83,6 +83,13 @@ Colori corretti per il contrasto. Nel progetto cerca
 fondo con testo → `--ag-primary-solid`; testo colorato → `--ag-on-primary-subtle`; bianco fisso sul colore della branca →
 `--ag-on-primary`; con `lc`, logo personalizzato scuro. Poi controlla nel browser.
 
+## Aggiornare alla 3.0.0a10 (CoreUI 0.2.0a9)
+
+Bootstrap, CoreUI, Masonry e font sono file statici dei pacchetti. Nel progetto cerca
+`rg -n 'jsdelivr|fonts\.(googleapis|gstatic)' --glob '*.{html,py,conf,css}'`: Masonry →
+`{% static 'agesci_theme/vendor/masonry/masonry.pkgd.min.js' %}`; togli i link a Google Fonts e i domini dalla CSP se non servono ad altro.
+CSP sufficiente per il tema: `default-src 'self'; img-src 'self' data:`.
+
 ## Migrare da 2.x a 3.x
 
 Segui `docs/migrazione-bootstrap-6.md`, nell'ordine:

@@ -174,6 +174,28 @@ AGESCI_THEME_AVVISO_BROWSER = False                                         # ne
 
 ---
 
+## Nessuna richiesta a servizi esterni
+
+Dalla 3.0.0a10 (CoreUI 0.2.0a9) Bootstrap, CoreUI, Masonry e i font Montserrat e Open Sans sono **file statici dei pacchetti**: le
+pagine del tema non contattano CDN né Google Fonts, che quindi non ricevono l'indirizzo IP di chi visita. Non c'è nulla da
+impostare: basta `collectstatic`, come per il resto del tema.
+
+Con una Content Security Policy il tema ha bisogno solo di:
+
+```
+default-src 'self'; img-src 'self' data:
+```
+
+`data:` serve alle icone SVG scritte dentro il CSS di Bootstrap e CoreUI (spunte, frecce, pulsante di chiusura). Non servono
+`'unsafe-inline'` né domini esterni per script, stili e font. Aggiungi solo quello che usa la tua app.
+
+I font comprendono gli alfabeti latini (`latin` e `latin-ext`); per gli altri, per esempio il cirillico, il browser usa un font di sistema.
+
+Le licenze (MIT e OFL 1.1) sono nei file `LICENZE.txt` accanto alle librerie, in `static/agesci_theme/vendor/` e
+`static/agesci_coreui/vendor/`.
+
+---
+
 ## Variabili esposte ai template
 
 Il context processor `agesci_theme.context_processors.agesci_theme` rende

@@ -4,6 +4,7 @@
   "description": "Toolchain di build SCSS per i temi AGESCI Campania, Bootstrap e CoreUI (solo sviluppo).",
   "private": true,
   "scripts": {
+    "build:vendor": "python3 scripts/copia_vendor.py",
     "build:css": "npm run build:css:bootstrap && npm run build:css:coreui",
     "build:css:bootstrap": "sass agesci_theme/static/agesci_theme/scss/agesci.scss agesci_theme/static/agesci_theme/css/agesci.css --style=expanded --no-source-map && sass agesci_theme/static/agesci_theme/scss/agesci.scss agesci_theme/static/agesci_theme/css/agesci.min.css --style=compressed --no-source-map",
     "build:css:coreui": "sass --load-path=agesci_theme/static/agesci_theme/scss coreui/agesci_coreui/static/agesci_coreui/scss/agesci-coreui.scss coreui/agesci_coreui/static/agesci_coreui/css/agesci-coreui.css --style=expanded --no-source-map && sass --load-path=agesci_theme/static/agesci_theme/scss coreui/agesci_coreui/static/agesci_coreui/scss/agesci-coreui.scss coreui/agesci_coreui/static/agesci_coreui/css/agesci-coreui.min.css --style=compressed --no-source-map",
@@ -11,6 +12,11 @@
     "watch:css:coreui": "sass --watch --load-path=agesci_theme/static/agesci_theme/scss coreui/agesci_coreui/static/agesci_coreui/scss/agesci-coreui.scss:coreui/agesci_coreui/static/agesci_coreui/css/agesci-coreui.css"
   },
   "devDependencies": {
+    "@coreui/coreui": "5.10.0",
+    "@fontsource/montserrat": "6.0.2",
+    "@fontsource/open-sans": "6.0.2",
+    "bootstrap": "6.0.0-alpha.2",
+    "masonry-layout": "4.2.2",
     "sass": "^1.77.0"
   }
 }

@@ -43,9 +43,11 @@ jobs:
           cache: npm
       - name: Install Node dependencies
         run: npm ci
+      - name: Librerie e font inclusi (copia da node_modules)
+        run: npm run build:vendor
       - name: Rebuild CSS (entrambi i temi)
         run: npm run build:css
-      - name: CSS compilato allineato agli SCSS
+      - name: CSS compilato e librerie incluse allineati ai sorgenti
         run: git diff --exit-code -- agesci_theme/static coreui/agesci_coreui/static
       # Stessa generazione di pages.yml: fallisce su link che su GitHub
       # Pages sarebbero 404 (es. "/" fisso in un template).

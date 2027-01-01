@@ -24,7 +24,8 @@ risultato non dà errori ma esce rotto (classi che non fanno nulla, modal che no
 
 ### Bootstrap 6, non 5
 
-- Il tema carica `bootstrap@6.0.0-alpha.2` da CDN. Nessuna classe o attributo di Bootstrap 5
+- Il tema include `bootstrap@6.0.0-alpha.2` e i font, serviti come file statici: non aggiungere CDN, Google Fonts né il
+  relativo `preconnect`, e non servono domini esterni nella CSP. Nessuna classe o attributo di Bootstrap 5
   va dato per buono: se non sei sicuro, controlla il [CSS](https://getbootstrap.com/llms.txt) o la
   [tabella di conversione](migrazione-bootstrap-6.md).
 - Responsive **a prefisso**: `lg:d-none`, `md:col-6` (mai `d-lg-none`, `col-md-6`). Breakpoint: `lg` = 1024px, `2xl` (non `xxl`).

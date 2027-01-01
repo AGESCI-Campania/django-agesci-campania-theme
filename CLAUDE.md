@@ -118,7 +118,7 @@ sempre.
   ridefinire `--bs-fg-body` (i sottoalberi `data-bs-theme="dark"`, es. il menu utente,
   devono restare chiari) e NON mettere `a { color }` globale (ricolorerebbe i `.menu-item`).
 - **Bootstrap 6 è pinnato e in alpha**: `base.html` carica `bootstrap@6.0.0-alpha.2`
-  (CSS e bundle ESM) con SRI sha384, nei blocchi `bootstrap_css`/`bootstrap_js`. Il JS è
+  (CSS e bundle ESM) dai file statici, nei blocchi `bootstrap_css`/`bootstrap_js`. Il JS è
   `<script type="module">`: non esiste `window.bootstrap`. `<html>` ha
   `data-bs-theme="light"` (BS6 segue altrimenti `prefers-color-scheme`). Browser minimi:
   Chrome/Edge 138, Firefox 147, Safari 26. Ad ogni alpha: vedi `docs/sviluppo.md`
@@ -128,6 +128,10 @@ sempre.
   in flusso e visibile senza `open`; sotto è un drawer a tutta altezza
   (`--bs-drawer-inset:0px; --bs-drawer-border-radius:0`). Il menu utente è un `.menu`
   con `data-bs-strategy="fixed"`, `data-bs-placement="top-start"`.
+- **Nessuna richiesta a servizi esterni** (CDN, Google Fonts): Bootstrap, CoreUI, Masonry e i font stanno in `static/<app>/vendor/`,
+  generati da `npm run build:vendor` (`scripts/copia_vendor.py`, versioni in `package.json`) e committati: NON modificarli a mano.
+  Lo script toglie `sourceMappingURL` (senza la mappa `ManifestStaticFilesStorage` fa fallire `collectstatic`) e scrive `LICENZE.txt`.
+  Nei template niente `<script>` o `style=` inline: le app usano una CSP con `'self'`. Verificato da `RisorseLocaliTests`.
 - I tag che mappano varianti v5 passano anche `theme` (`_theme()` in
   `agesci_components.py`: `dark`→`inverse`, `light`→`secondary`; BS6 non ha
   `theme-light`/`theme-dark`) e restano retrocompatibili su `variant`.
@@ -256,13 +260,14 @@ uv build --package django-agesci-campania-coreui-theme   # pacchetto CoreUI
 
 Rilascio: tag `vX.Y.Z` → tema Bootstrap, tag `coreui-vX.Y.Z` → tema CoreUI
 (stesso `publish.yml`, vedi `PUBLISHING.md`). La 3.x esce come pre-release
-(`v3.0.0a9`, `gh release create --prerelease`) da `main`; la 2.7.x vive nel branch `bootstrap-5`.
+(`v3.0.0a10`, `gh release create --prerelease`) da `main`; la 2.7.x vive nel branch `bootstrap-5`.
 
 Modificare i colori (richiede Node.js):
 
 ```bash
 npm install
 npm run build:css    # rigenera il CSS di entrambi i temi (da fare prima del commit)
+npm run build:vendor # ricopia Bootstrap, CoreUI, Masonry e font in static/<app>/vendor/ (dopo un cambio di versione)
 npm run watch:css    # ricompila lo SCSS in tempo reale
 ```
 
@@ -298,6 +303,7 @@ agesci_theme/                  # il package Python distribuibile
   static/agesci_theme/scss/    # sorgenti SCSS (vedi sezione sopra)
   static/agesci_theme/css/     # CSS compilato (committato)
   static/agesci_theme/js/      # script JS (sidebar.js, password-toggle.js, multiselect-dropdown.js, combobox.js, browser-check.js)
+  static/agesci_theme/vendor/  # Bootstrap, Masonry e font di terze parti (generati, committati)
   static/agesci_theme/img/     # loghi, emblemi, zone, favicon
   templates/agesci_theme/
     base.html                  # template base da estendere (blocchi bootstrap_css / bootstrap_js)

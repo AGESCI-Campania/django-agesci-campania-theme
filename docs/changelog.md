@@ -5,10 +5,19 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ---
 
-## Non rilasciato
+## [3.0.0a10] e [CoreUI 0.2.0a9] — 2027-01-01 (pre-release)
 
 ### Modificato
 
+- **Font e librerie serviti dal sito**, in entrambi i temi: Bootstrap, CoreUI, Masonry, Montserrat e Open Sans sono nei pacchetti. Le
+  pagine non fanno più richieste a jsDelivr e Google Fonts ([#12](https://github.com/AGESCI-Campania/django-agesci-campania-theme/issues/12)).
+  Vedi [Nessuna richiesta a servizi esterni](configurazione.md#nessuna-richiesta-a-servizi-esterni), anche per la CSP.
+  **Cosa fare nelle app:**
+  - lanciare `collectstatic`, come a ogni aggiornamento;
+  - se la app usa Masonry, sostituire l'indirizzo di jsDelivr con `{% static 'agesci_theme/vendor/masonry/masonry.pkgd.min.js' %}`;
+  - chi ha una copia completa di `base.html` deve sostituire i link a jsDelivr e Google Fonts;
+  - si possono togliere quei domini dalla CSP e dall'informativa, se la app non li usa per altro.
+- CoreUI richiede il tema base `>=3.0.0a10`.
 - **Python 3.14 è il minimo** per entrambi i pacchetti (prima 3.12), come le altre piattaforme AGESCI Campania. Con Python 3.12 o
   3.13 restano installabili le versioni già pubblicate: fino alla 3.0.0a9 (CoreUI 0.2.0a8) e la serie 2.7.
 - **Licenza MIT** intestata ad Andrea Bruno, come prevedono le linee guida comuni. Le condizioni d'uso non cambiano.

@@ -10,11 +10,10 @@
   <link rel="icon" type="image/png" sizes="32x32" href="{% static agesci_theme_favicon_32 %}">
   <link rel="icon" type="image/png" sizes="16x16" href="{% static agesci_theme_favicon_16 %}">
 
-  {# Bootstrap 6 (alpha, versione e hash SRI pinnati; il blocco permette di self-hostarlo) #}
-  {% block bootstrap_css %}<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">{% endblock %}
+  {# Bootstrap 6 (alpha, versione fissata) e font: serviti dal sito, nessuna richiesta a CDN o Google Fonts. #}
+  {% block bootstrap_css %}<link href="{% static 'agesci_theme/vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">{% endblock %}
   {# Font del manuale immagine coordinata #}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="{% static 'agesci_theme/vendor/font/font.css' %}" rel="stylesheet">
   {# Tema AGESCI (DOPO Bootstrap) #}
   <link href="{% static 'agesci_theme/css/agesci.min.css' %}" rel="stylesheet">
 
@@ -121,7 +120,7 @@
 
   {# Bootstrap 6 e' solo ESM e non espone piu' window.bootstrap: il bundle (con Floating UI) attiva la data API da solo. #}
   {# Per l'API JS: <script type="module">import { Tooltip } from "<stesso URL>"</script> (stessa istanza, il modulo e' in cache). #}
-  {% block bootstrap_js %}<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>{% endblock %}
+  {% block bootstrap_js %}<script type="module" src="{% static 'agesci_theme/vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>{% endblock %}
   {# Avviso nei browser troppo vecchi per Bootstrap 6: script classico, senza defer (usa document.currentScript). #}
   {% block browser_warning %}{% if agesci_theme_avviso_browser %}<script src="{% static 'agesci_theme/js/browser-check.js' %}"{% if agesci_theme_avviso_browser is not True %} data-testo="{{ agesci_theme_avviso_browser }}"{% endif %}></script>{% endif %}{% endblock %}
   <script src="{% static 'agesci_theme/js/password-toggle.js' %}" defer></script>

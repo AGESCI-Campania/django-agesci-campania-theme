@@ -6,8 +6,10 @@ Girano sia col tema Bootstrap 6 sia con CoreUI:
 """
 
 import re
+import tempfile
 from pathlib import Path
 
+from django.core.management import call_command
 from django.test import SimpleTestCase, TestCase, override_settings
 
 from agesci_theme.context_processors import BRANCHE_VALIDE
@@ -230,3 +232,42 @@ class WidgetBootstrap6Tests(TestCase):
         form.is_valid()
         self.assertIn('class="otp otp-connected is-invalid"', str(form["codice"]))
         self.assertIn("form-adorn is-invalid", str(form["quota"]))
+
+
+class RisorseLocaliTests(TestCase):
+    """Le pagine non caricano nulla da servizi esterni (CDN, Google Fonts): issue #12."""
+
+    RADICE = Path(__file__).resolve().parents[2]
+    VENDOR = [
+        "agesci_theme/static/agesci_theme/vendor",
+        "coreui/agesci_coreui/static/agesci_coreui/vendor",
+    ]
+
+    def test_script_stili_e_immagini_dal_sito(self):
+        for url in PAGINE:
+            html = self.client.get(url).content.decode()
+            risorse = re.findall(r"<(?:link|script|img|source|iframe)\b[^>]*>", html)
+            self.assertTrue(risorse)
+            for tag in risorse:
+                with self.subTest(url=url, tag=tag):
+                    self.assertNotRegex(tag, r"""(?:href|src|srcset)=["'](?:https?:)?//""")
+
+    def test_css_senza_indirizzi_esterni(self):
+        file = [p for v in self.VENDOR for p in (self.RADICE / v).rglob("*.css")]
+        self.assertEqual(len(file), 3)
+        for css in file:
+            with self.subTest(css=css.name):
+                testo = css.read_text(encoding="utf-8")
+                self.assertNotRegex(testo, r"""url\(["']?(?:https?:)?//|@import""")
+
+    def test_collectstatic_con_manifest(self):
+        """Fallisce se un file rimanda a un altro che non c'è (es. sourceMappingURL)."""
+        archivio = "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"
+        with (
+            tempfile.TemporaryDirectory() as cartella,
+            override_settings(
+                STATIC_ROOT=cartella, STORAGES={"staticfiles": {"BACKEND": archivio}}
+            ),
+        ):
+            call_command("collectstatic", interactive=False, verbosity=0)
+            self.assertTrue(list(Path(cartella).glob("agesci_theme/vendor/font/font.*.css")))

@@ -1,8 +1,8 @@
 # Migrazione a Bootstrap 6 (tema 3.0)
 
 La serie **3.x** del tema passa da Bootstrap 5.3 a **Bootstrap 6**. Bootstrap 6 è
-ancora in alpha (`6.0.0-alpha.2`): il tema lo carica da CDN con versione e hash
-SRI pinnati e viene rilasciato come **pre-release** (`3.0.0a1`, `a2`, …) finché
+ancora in alpha (`6.0.0-alpha.2`): il tema ne include una versione
+fissata e viene rilasciato come **pre-release** (`3.0.0a1`, `a2`, …) finché
 Bootstrap non è stabile. Questa pagina elenca cosa cambia per chi aggiorna da una 2.x.
 
 ```{note}
@@ -70,7 +70,7 @@ Se hai già un progetto sulla 3.0 alpha, controlla nei tuoi template e CSS:
 |---|---|---|
 | Tag `{% ag_js %}` | prefisso `data-*` (`bs`/`coreui`) | **rimosso**: scrivi `data-bs-*` |
 | `window.bootstrap` | oggetto globale | **non esiste più** (JS solo ESM): `import { Tooltip } from "…/bootstrap.bundle.min.js"` in un tuo `<script type="module">` |
-| Blocchi di `base.html` | — | nuovi `bootstrap_css` e `bootstrap_js` (self-hosting / altra versione); gli altri sono invariati |
+| Blocchi di `base.html` | — | nuovi `bootstrap_css` e `bootstrap_js` (altra versione o altro indirizzo); gli altri sono invariati |
 | `ag_modal_trigger` + `modal.html` | `.modal` | `<dialog class="dialog">`; parametro `centered` rimosso |
 | `ag_dropdown` | `.dropdown-menu` | `.menu`; `direction` → `data-bs-placement` |
 | Chiavi di contesto dei tag | `variant` | invariata; in più `theme` (`dark`→`inverse`, `light`→`secondary`) |
@@ -195,7 +195,7 @@ Con `AgesciFormRenderer` attivo i template del tema fanno già tutto questo (ved
 
 Il pacchetto `django-agesci-campania-coreui-theme` resta su **Bootstrap 5.3 / CoreUI 5** e non dipende dal
 markup del tema base: ha copie proprie dei template dei componenti, dei form e di allauth, del JS dei form e dei
-partial SCSS. Cosa cambia per te (CoreUI 0.2.0a8, che richiede il tema `>=3.0.0a1`):
+partial SCSS. Cosa cambia per te (CoreUI 0.2.0a9, che richiede il tema `>=3.0.0a10`):
 
 - `FORM_RENDERER = "agesci_coreui.forms.AgesciCoreuiFormRenderer"` (non più `agesci_theme.forms.AgesciFormRenderer`).
 - `agesci_coreui` deve stare **prima** di `agesci_theme` in `INSTALLED_APPS` (system check `agesci_coreui.E002`).

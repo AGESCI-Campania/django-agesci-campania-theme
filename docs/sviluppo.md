@@ -102,12 +102,12 @@ Bootstrap 6 è in alpha e le classi possono cambiare tra una versione e l'altra.
 1. `npm view bootstrap@next version` e rileggere `https://getbootstrap.com/llms.txt` e la
    [guida alla migrazione](https://getbootstrap.com/docs/6.0/guides/migration/) ufficiale
    (c'è anche una *skill* per assistenti AI: `npx skills add twbs/bootstrap`).
-2. In `base.html` (blocchi `bootstrap_css` / `bootstrap_js`) cambiare versione e hash SRI:
-   `curl -s https://cdn.jsdelivr.net/npm/bootstrap@VERSIONE/dist/css/bootstrap.min.css | openssl dgst -sha384 -binary | openssl base64 -A`
-   (idem per `js/bootstrap.bundle.min.js`; prefisso `sha384-`).
+2. `npm install -D -E bootstrap@VERSIONE`, poi `npm run build:vendor`: copia i file nuovi in `static/agesci_theme/vendor/`, da
+   committare insieme a `package.json` e `package-lock.json` (la CI controlla che siano allineati). Aggiornare la versione citata
+   nei documenti. Lo stesso comando vale per CoreUI, Masonry e i font.
 3. Verificare nel browser (Chrome, desktop e 390 px, tutte le branche): sidebar fissa e collassata,
    drawer dell'header e della sidebar, menu utente e menu branche, dialog, multiselect, form con
-   errori, console senza errori di integrità.
+   errori, console senza errori.
 4. Controllare i residui con uno script che confronti le classi usate nei template con il
    CSS di Bootstrap (`rg` dei pattern v5, vedi [Migrazione a Bootstrap 6](migrazione-bootstrap-6.md)).
 

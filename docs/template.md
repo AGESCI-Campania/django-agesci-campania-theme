@@ -8,8 +8,8 @@ Tutti i template della tua applicazione devono estendere il base template del te
 {% extends "agesci_theme/base.html" %}
 ```
 
-Il `base.html` carica automaticamente Bootstrap 6 (via CDN, con SRI e versione
-pinnata), i font del Manuale Immagine Coordinata (Montserrat e Open Sans), il
+Il `base.html` carica automaticamente Bootstrap 6 (versione fissata, servito dal
+sito: vedi [Nessuna richiesta a servizi esterni](configurazione.md#nessuna-richiesta-a-servizi-esterni)), i font del Manuale Immagine Coordinata (Montserrat e Open Sans), il
 CSS del tema AGESCI e i partial di header e footer. Imposta `data-bs-theme="light"`
 su `<html>`: Bootstrap 6 altrimenti seguirebbe `prefers-color-scheme` e il tema
 AGESCI è progettato solo per il chiaro.
@@ -399,7 +399,7 @@ parent (es. la libreria Masonry quando usi `ag_masonry_grid`).
 |---|---|---|
 | `title` | `<title>` | Titolo pagina |
 | `extra_head` | fine `<head>` | CSS, meta aggiuntivi |
-| `bootstrap_css` | `<link>` di Bootstrap 6 | Self-hosting / altra versione (dal 3.0) |
+| `bootstrap_css` | `<link>` di Bootstrap 6 | Altra versione o altro indirizzo (dal 3.0) |
 | `header` | intera testata | Sostituzione completa |
 | `brand_url` | link brand | URL homepage custom |
 | `brand_text` | nome brand | Nome sezione/zona |
@@ -421,7 +421,7 @@ parent (es. la libreria Masonry quando usi `ag_masonry_grid`).
 | `footer_text` | testo centrale footer | Nome / slogan |
 | `footer_copyright` | riga copyright | Anno e nome |
 | `footer_links` | link legali footer | Privacy, contatti |
-| `bootstrap_js` | `<script type="module">` di Bootstrap 6 | Self-hosting / altra versione (dal 3.0) |
+| `bootstrap_js` | `<script type="module">` di Bootstrap 6 | Altra versione o altro indirizzo (dal 3.0) |
 | `browser_warning` | `<script>` di `browser-check.js` | Avviso per browser non compatibili (dalla 3.0.0a5) |
 | `extra_js` | fine `<body>` | Script custom |
 

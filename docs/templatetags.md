@@ -388,12 +388,13 @@ Griglia Masonry a cascata.
 {% ag_masonry_grid [items=None] [cols=3] %}
 ```
 
-**Requisito:** la libreria JavaScript Masonry deve essere caricata nel blocco
+**Requisito:** la libreria JavaScript Masonry, inclusa nel pacchetto, deve essere caricata nel blocco
 `extra_js` del template che usa il componente:
 
 ```django
+{% load static %}
 {% block extra_js %}{{ block.super }}
-<script src="https://cdn.jsdelivr.net/npm/masonry-layout@4/dist/masonry.pkgd.min.js" defer></script>
+<script src="{% static 'agesci_theme/vendor/masonry/masonry.pkgd.min.js' %}" defer></script>
 {% endblock %}
 ```
 
