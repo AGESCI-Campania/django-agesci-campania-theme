@@ -7,7 +7,7 @@ name = "django-agesci-campania-theme"
 version = "3.0.0a9"
 description = "Tema Bootstrap 6 per applicazioni Django dell'AGESCI Campania, con palette ufficiale e personalizzazione per branca."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 license = { text = "MIT" }
 authors = [{ name = "AGESCI Campania" }]
 keywords = ["django", "bootstrap", "agesci", "theme", "scout"]
@@ -15,6 +15,7 @@ classifiers = [
     "Framework :: Django",
     "Framework :: Django :: 6.0",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
     "License :: OSI Approved :: MIT License",
     "Intended Audience :: Developers",
 ]
@@ -46,6 +47,13 @@ dev = [
     # tema CoreUI (pacchetto separato nello stesso repo, vedi coreui/):
     # installato in sviluppo per example_project/config/settings_coreui.py
     "django-agesci-campania-coreui-theme",
+    # qualità: stesse impostazioni delle altre piattaforme (linee guida § 5.2 e § 11)
+    "ruff>=0.17.8",
+    "mypy>=2.5",
+    "django-stubs>=6.1.4",
+    "pytest>=9.2",
+    "pytest-django>=4.14",
+    "pre-commit>=4.7",
 ]
 
 [tool.uv]
@@ -68,3 +76,34 @@ include = [
     "/README.md",
     "/LICENSE",
 ]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+# *.md: Ruff formatterebbe anche gli esempi Python nella documentazione
+extend-exclude = ["*/migrations/*", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "DJ", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+# Tema CoreUI: uv run pytest --ds=config.settings_coreui
+DJANGO_SETTINGS_MODULE = "config.settings"
+pythonpath = ["example_project"]
+testpaths = ["example_project"]
+python_files = ["tests.py", "test_*.py"]
+
+[tool.mypy]
+plugins = ["mypy_django_plugin.main"]
+mypy_path = ["coreui", "example_project"]
+explicit_package_bases = true
+files = ["agesci_theme", "coreui/agesci_coreui", "example_project", "scripts"]
+exclude = ["/migrations/"]
+
+[[tool.mypy.overrides]]
+module = ["allauth.*", "django_bootstrap_icons.*"]
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings"

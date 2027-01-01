@@ -7,7 +7,7 @@ componenti, layout), non semplicemente usarlo in un'app Django.
 
 ## Prerequisiti
 
-- **Python 3.12+** con [uv](https://github.com/astral-sh/uv)
+- **Python 3.14+** con [uv](https://github.com/astral-sh/uv)
 - **Node.js** (qualsiasi versione LTS recente) con npm — necessario solo per
   modificare lo SCSS
 
@@ -164,9 +164,12 @@ uv run python example_project/manage.py check
 La CI esegue anche questi controlli, utili da lanciare in locale prima del commit:
 
 ```bash
-# smoke test: le pagine demo si renderizzano per tutte le 7 branche
-uv run python example_project/manage.py test app
-uv run python example_project/manage.py test app --settings=config.settings_coreui
+# stile, errori comuni e tipi (facoltativo: `uv run pre-commit install` lancia Ruff a ogni commit)
+uv run ruff check . && uv run ruff format --check . && uv run mypy
+
+# test: le pagine demo si renderizzano per tutte le 7 branche, contrasto dei CSS, widget
+uv run pytest
+uv run pytest --ds=config.settings_coreui
 
 # nessun residuo Bootstrap 5 nei template del tema base (CoreUI è escluso)
 python3 scripts/check_bs5_residui.py

@@ -12,6 +12,7 @@ Uso nei template:
     {% ag_avatar name="Mario Rossi" status="success" %}
     {% ag_chip "E/G" variant="success" %}
 """
+
 from django import template
 from django.apps import apps
 

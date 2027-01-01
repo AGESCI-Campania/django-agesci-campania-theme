@@ -4,6 +4,7 @@ from django.shortcuts import render
 from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.safestring import mark_safe
+
 from agesci_theme.forms import (
     CampoChip,
     CodiceOTP,
@@ -36,26 +37,46 @@ def components(request):
             {"label": "Pagina corrente"},
         ],
         "demo_features": [
-            {"icon": "people-fill",  "title": "Comunità",   "description": "Un movimento di oltre 180.000 soci."},
-            {"icon": "geo-alt-fill", "title": "Territorio", "description": "Presente in ogni zona della Campania."},
-            {"icon": "star-fill",    "title": "Formazione", "description": "Percorsi educativi per tutte le età."},
-            {"icon": "heart-fill",   "title": "Valori",     "description": "Lealtà, servizio, fraternità."},
+            {
+                "icon": "people-fill",
+                "title": "Comunità",
+                "description": "Un movimento di oltre 180.000 soci.",
+            },
+            {
+                "icon": "geo-alt-fill",
+                "title": "Territorio",
+                "description": "Presente in ogni zona della Campania.",
+            },
+            {
+                "icon": "star-fill",
+                "title": "Formazione",
+                "description": "Percorsi educativi per tutte le età.",
+            },
+            {
+                "icon": "heart-fill",
+                "title": "Valori",
+                "description": "Lealtà, servizio, fraternità.",
+            },
         ],
         "demo_dropdown": [
-            {"label": "Profilo",      "url": "#"},
+            {"label": "Profilo", "url": "#"},
             {"label": "Impostazioni", "url": "#"},
             {"divider": True},
-            {"label": "Esci",         "url": "#"},
+            {"label": "Esci", "url": "#"},
         ],
         "demo_list_group": [
             {"label": "Branca L/C", "badge": "12"},
             {"label": "Branca E/G", "badge": "8"},
             {"label": "Branca R/S", "badge": "5", "active": True},
-            {"label": "Capi",       "badge": "3"},
+            {"label": "Capi", "badge": "3"},
         ],
         "demo_masonry": [
             {"content": mark_safe("<p>Card 1: breve testo di esempio.</p>")},
-            {"content": mark_safe("<p>Card 2: testo più lungo per mostrare l'effetto masonry con altezze diverse.</p><p>Secondo paragrafo.</p>")},
+            {
+                "content": mark_safe(
+                    "<p>Card 2: testo più lungo per mostrare l'effetto masonry con altezze diverse.</p><p>Secondo paragrafo.</p>"
+                )
+            },
             {"content": mark_safe("<p>Card 3.</p>")},
             {"content": mark_safe("<p>Card 4: altro testo di lunghezza media per la griglia.</p>")},
             {"content": mark_safe("<p>Card 5.</p>")},
@@ -63,8 +84,17 @@ def components(request):
         ],
         # Componenti nuovi di Bootstrap 6 (_components_bs6.html, solo tema Bootstrap 6)
         "demo_accordion": [
-            {"title": "Cos'è il reparto?", "content": mark_safe("<p>L'unità della branca <strong>E/G</strong>, dagli 11 ai 16 anni.</p>"), "open": True},
-            {"title": "Quando ci si incontra?", "content": "Ogni settimana, più uscite e campi durante l'anno."},
+            {
+                "title": "Cos'è il reparto?",
+                "content": mark_safe(
+                    "<p>L'unità della branca <strong>E/G</strong>, dagli 11 ai 16 anni.</p>"
+                ),
+                "open": True,
+            },
+            {
+                "title": "Quando ci si incontra?",
+                "content": "Ogni settimana, più uscite e campi durante l'anno.",
+            },
             {"title": "Come ci si iscrive?", "content": "Contattando il gruppo scout più vicino."},
         ],
         "demo_passi": ["Dati personali", "Gruppo", "Quota", "Conferma"],
@@ -74,8 +104,17 @@ def components(request):
             {"label": "Fatto", "url": "#"},
         ],
         "demo_carousel": [
-            {"image_url": static("app/demo/slide-1.svg"), "alt": "Montagne verdi", "title": "Route estiva", "text": "Due settimane di cammino in Appennino."},
-            {"image_url": static("app/demo/slide-2.svg"), "alt": "Montagne blu", "title": "Campo al lago"},
+            {
+                "image_url": static("app/demo/slide-1.svg"),
+                "alt": "Montagne verdi",
+                "title": "Route estiva",
+                "text": "Due settimane di cammino in Appennino.",
+            },
+            {
+                "image_url": static("app/demo/slide-2.svg"),
+                "alt": "Montagne blu",
+                "title": "Campo al lago",
+            },
             {"image_url": static("app/demo/slide-3.svg"), "alt": "Montagne viola"},
         ],
     }
@@ -104,7 +143,10 @@ class DemoForm(forms.Form):
 
 
 _ZONE_DEMO = [
-    ("Napoli", [("napoli-centro", "Napoli Centro"), ("flegrea", "Flegrea"), ("vesuviana", "Vesuviana")]),
+    (
+        "Napoli",
+        [("napoli-centro", "Napoli Centro"), ("flegrea", "Flegrea"), ("vesuviana", "Vesuviana")],
+    ),
     ("Salerno", [("salerno", "Salerno"), ("cilento", "Cilento"), ("agro", "Agro Nocerino")]),
     ("Altre", [("caserta", "Caserta"), ("benevento", "Benevento"), ("irpinia", "Irpinia")]),
 ]
@@ -241,21 +283,33 @@ def home(request):
             {"label": "Demo v2"},
         ],
         "demo_features": [
-            {"icon": "people-fill",  "title": "Comunità",    "description": "Un movimento di oltre 180.000 soci in tutta Italia."},
-            {"icon": "geo-alt-fill", "title": "Territorio",  "description": "Presente in ogni zona della Regione Campania."},
-            {"icon": "star-fill",    "title": "Formazione",  "description": "Percorsi educativi per tutte le fasce d'età."},
+            {
+                "icon": "people-fill",
+                "title": "Comunità",
+                "description": "Un movimento di oltre 180.000 soci in tutta Italia.",
+            },
+            {
+                "icon": "geo-alt-fill",
+                "title": "Territorio",
+                "description": "Presente in ogni zona della Regione Campania.",
+            },
+            {
+                "icon": "star-fill",
+                "title": "Formazione",
+                "description": "Percorsi educativi per tutte le fasce d'età.",
+            },
         ],
         "demo_dropdown": [
-            {"label": "Profilo",   "url": "#"},
+            {"label": "Profilo", "url": "#"},
             {"label": "Impostazioni", "url": "#"},
             {"divider": True},
-            {"label": "Esci",      "url": "#"},
+            {"label": "Esci", "url": "#"},
         ],
         "demo_list_group": [
-            {"label": "Branca L/C",  "badge": "12"},
-            {"label": "Branca E/G",  "badge": "8"},
-            {"label": "Branca R/S",  "badge": "5", "active": True},
-            {"label": "Capi",        "badge": "3"},
+            {"label": "Branca L/C", "badge": "12"},
+            {"label": "Branca E/G", "badge": "8"},
+            {"label": "Branca R/S", "badge": "5", "active": True},
+            {"label": "Capi", "badge": "3"},
         ],
     }
     return render(request, "home.html", context)

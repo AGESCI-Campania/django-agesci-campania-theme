@@ -12,6 +12,7 @@ Aggiungere in settings.py:
         },
     }]
 """
+
 from django.conf import settings
 
 # Branche valide (devono corrispondere a [data-branca] in _branche.scss)

@@ -201,7 +201,9 @@ class SelettoreData(_WidgetBootstrap6, forms.DateInput):
         attrs["data-bs-toggle"] = "datepicker"
         attrs["data-bs-locale"] = self.locale
         attrs["data-bs-date-format"] = '{"day":"2-digit","month":"2-digit","year":"numeric"}'
-        attrs["data-bs-invalid-date-message"] = "Inserisci una data valida tra quelle disponibili nel calendario."
+        attrs["data-bs-invalid-date-message"] = (
+            "Inserisci una data valida tra quelle disponibili nel calendario."
+        )
         if self.data_min:
             attrs["data-bs-date-min"] = str(self.data_min)
         if self.data_max:
@@ -234,7 +236,9 @@ class CodiceOTP(_WidgetBootstrap6, forms.TextInput):
     classe_input = "otp-input"
     invalido_sull_input = False
 
-    def __init__(self, attrs=None, lunghezza=6, tipo="numeric", gruppi=None, maschera=False, connesso=True):
+    def __init__(
+        self, attrs=None, lunghezza=6, tipo="numeric", gruppi=None, maschera=False, connesso=True
+    ):
         super().__init__(attrs)
         self.lunghezza = lunghezza
         self.tipo = tipo
@@ -254,7 +258,12 @@ class CodiceOTP(_WidgetBootstrap6, forms.TextInput):
         return context
 
 
-MESSAGGI_ROBUSTEZZA = {"weak": "Debole", "fair": "Sufficiente", "good": "Buona", "strong": "Robusta"}
+MESSAGGI_ROBUSTEZZA = {
+    "weak": "Debole",
+    "fair": "Sufficiente",
+    "good": "Buona",
+    "strong": "Robusta",
+}
 
 
 class PasswordConRobustezza(_WidgetBootstrap6, forms.PasswordInput):
@@ -313,7 +322,7 @@ class InputConAdorno(_WidgetBootstrap6, forms.TextInput):
         return context
 
 
-class _ComboboxMixin:
+class _ComboboxMixin(forms.widgets.ChoiceWidget):
     """Combobox di Bootstrap 6: bottone + menu, il JS crea un
     ``<input type="hidden" name=...>`` col valore (uno per ogni voce scelta,
     nella variante multipla)."""

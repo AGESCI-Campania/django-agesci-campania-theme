@@ -2,7 +2,7 @@
 
 ## Requisiti
 
-- Python **3.12** o superiore
+- Python **3.14** o superiore (la serie 2.7 funziona da Python 3.12)
 - Django **6.0** o superiore
 - Bootstrap **6** (alpha: 6.0.0-alpha.2, caricato da CDN con SRI, non serve installarlo)
 - Browser moderni: Chrome/Edge ≥ 138, Firefox ≥ 147, Safari ≥ 26 (Bootstrap 6 usa

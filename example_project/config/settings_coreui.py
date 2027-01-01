@@ -6,6 +6,7 @@ PRIMA di app/templates/. Avvio:
 
     uv run python example_project/manage.py runserver --settings=config.settings_coreui
 """
+
 from .settings import *  # noqa: F401,F403
 from .settings import BASE_DIR, INSTALLED_APPS, TEMPLATES
 

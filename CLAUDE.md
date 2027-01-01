@@ -16,6 +16,25 @@ Python (template tag, context processor), immagini e `_palette.scss`, mentre il
 **markup è duplicato** nel pacchetto CoreUI (vedi sotto). Dettagli in
 `docs/coreui.md`; guida per chi migra da 2.x in `docs/migrazione-bootstrap-6.md`.
 
+## Linee guida comuni
+
+Questo progetto segue le linee guida delle piattaforme AGESCI Campania. Leggerle **per intero** quando si toccano
+struttura, stack o rilascio (versione sempre aggiornata):
+<https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
+
+- **Linee guida: v1.3** — se la versione pubblicata è più recente, leggere le «Azioni per i progetti» nel suo
+  `CHANGELOG.md` e segnalarle all'utente; non applicarle senza conferma.
+- **Archetipo**: E, libreria (§ 5.3). È il repo proprietario del contratto dell'interfaccia (`llms.txt`, § 0.2).
+- **Ruoli locali comunicati a Timone** (`INTEGRAZIONE-RUOLI.md`, contratto facoltativo): il tema non aderisce, non ha
+  utenti, ruoli né un server.
+- Commit in italiano con prefisso convenzionale (`feat:`, `fix:`, `docs:`, `chore:`, `perf:`, `style:`).
+
+### Deroghe alle linee guida
+
+| § | Cosa si fa invece | Perché | Decisione | Approvata da |
+|---|---|---|---|---|
+| 3.2 | nessuna specifica separata: le decisioni stanno in questo file e in `docs/` | libreria, scelte già documentate lì | 2027-01-01 | Andrea Bruno |
+
 ## Cosa NON rompere
 
 - **La palette** (`agesci_theme/static/agesci_theme/scss/_palette.scss`) è
@@ -201,7 +220,8 @@ uv run python example_project/manage.py runserver
 uv run python example_project/manage.py check   # Django system check (usato anche in CI)
 uv run python example_project/manage.py runserver --settings=config.settings_coreui  # demo CoreUI
 uv run python example_project/manage.py check --settings=config.settings_coreui     # usato anche in CI
-uv run python example_project/manage.py test app        # smoke test pagine demo × 7 branche (anche con --settings=config.settings_coreui; usato in CI)
+uv run pytest                                    # test × 7 branche (CoreUI: --ds=config.settings_coreui); usato in CI
+uv run ruff check . && uv run ruff format . && uv run mypy   # stile, errori comuni e tipi; usati in CI
 python3 scripts/check_bs5_residui.py                    # fallisce se i template del tema base hanno pattern Bootstrap 5 (usato in CI)
 uv run python example_project/manage.py demo_statica --output site/coreui --prefix /x/coreui/ --settings=config.settings_coreui  # demo statica (Pages)
 uv build --package django-agesci-campania-theme          # pacchetto Bootstrap

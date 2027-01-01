@@ -5,7 +5,7 @@ usando **uv** come package manager e Claude Code.
 
 ## 1. Prerequisiti
 
-- **Python 3.12** (il progetto fissa la versione in `.python-version`)
+- **Python 3.14** (il progetto fissa la versione in `.python-version`)
 - **uv** — installalo se non presente:
   - macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
   - Windows (PowerShell): `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"`

@@ -3,6 +3,7 @@
 Uso (dalla root del repo): python scripts/check_bs5_residui.py
 I template CoreUI (coreui/) restano volutamente su Bootstrap 5 e non vengono controllati.
 """
+
 import pathlib
 import re
 import sys
@@ -15,17 +16,44 @@ CARTELLE = [
 
 # (descrizione, regex applicata al testo dell'attributo class="...")
 CLASSI = [
-    ("prefisso responsive v5 (usa lg:d-none)", re.compile(r"(?<![\w:-])(?:d|col|row-cols|g|gx|gy|ms|me|mt|mb|p[xy]?|m[xy]?|order|offset|text|float|flex)-(?:sm|md|lg|xl|xxl)-[\w-]+")),
-    ("btn-primary & co. (usa btn-solid theme-*)", re.compile(r"(?<![\w-])btn-(?:primary|secondary|success|danger|warning|info|light|dark)(?![\w-])")),
+    (
+        "prefisso responsive v5 (usa lg:d-none)",
+        re.compile(
+            r"(?<![\w:-])(?:d|col|row-cols|g|gx|gy|ms|me|mt|mb|p[xy]?|m[xy]?|order|offset|text|float|flex)-(?:sm|md|lg|xl|xxl)-[\w-]+"
+        ),
+    ),
+    (
+        "btn-primary & co. (usa btn-solid theme-*)",
+        re.compile(
+            r"(?<![\w-])btn-(?:primary|secondary|success|danger|warning|info|light|dark)(?![\w-])"
+        ),
+    ),
     ("btn-outline-* (usa btn-outline theme-*)", re.compile(r"(?<![\w-])btn-outline-[\w-]+")),
     ("text-bg-* (usa theme-*)", re.compile(r"(?<![\w-])text-bg-[\w-]+")),
-    ("alert-<variante> (usa alert theme-*)", re.compile(r"(?<![\w-])alert-(?:primary|secondary|success|danger|warning|info|light|dark|dismissible)(?![\w-])")),
-    ("text-muted / text-body-secondary (usa fg-2)", re.compile(r"(?<![\w-])text-(?:muted|body-secondary)(?![\w-])")),
-    ("form-select / form-check (usa form-control, check, radio)", re.compile(r"(?<![\w-])form-(?:select|check[\w-]*)(?![\w-])")),
+    (
+        "alert-<variante> (usa alert theme-*)",
+        re.compile(
+            r"(?<![\w-])alert-(?:primary|secondary|success|danger|warning|info|light|dark|dismissible)(?![\w-])"
+        ),
+    ),
+    (
+        "text-muted / text-body-secondary (usa fg-2)",
+        re.compile(r"(?<![\w-])text-(?:muted|body-secondary)(?![\w-])"),
+    ),
+    (
+        "form-select / form-check (usa form-control, check, radio)",
+        re.compile(r"(?<![\w-])form-(?:select|check[\w-]*)(?![\w-])"),
+    ),
     ("offcanvas* (usa drawer)", re.compile(r"(?<![\w-])offcanvas[\w-]*")),
     ("modal* (usa dialog)", re.compile(r"(?<![\w-])modal(?:-[\w-]+)?(?![\w-])")),
-    ("dropdown* (usa menu)", re.compile(r"(?<![\w-])(?:dropdown[\w-]*|dropup|dropstart|dropend)(?![\w-])")),
-    ("navbar-expand-* / navbar-light / navbar-dark", re.compile(r"(?<![\w-])navbar-(?:expand-[\w]+|light|dark)(?![\w-])")),
+    (
+        "dropdown* (usa menu)",
+        re.compile(r"(?<![\w-])(?:dropdown[\w-]*|dropup|dropstart|dropend)(?![\w-])"),
+    ),
+    (
+        "navbar-expand-* / navbar-light / navbar-dark",
+        re.compile(r"(?<![\w-])navbar-(?:expand-[\w]+|light|dark)(?![\w-])"),
+    ),
     ("lead / display-N (usa fs-*)", re.compile(r"(?<![\w-])(?:lead|display-\d)(?![\w-])")),
 ]
 
@@ -58,7 +86,9 @@ def main():
                 for descr, rx in CLASSI:
                     trovato = rx.search(valore)
                     if trovato:
-                        errori.append(f"{file.relative_to(RADICE)}:{riga}: {descr}: {trovato.group(0)!r}")
+                        errori.append(
+                            f"{file.relative_to(RADICE)}:{riga}: {descr}: {trovato.group(0)!r}"
+                        )
             for descr, rx in ATTRIBUTI:
                 for m in rx.finditer(testo):
                     riga = testo.count("\n", 0, m.start()) + 1

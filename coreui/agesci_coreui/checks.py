@@ -1,4 +1,5 @@
 """System check del tema CoreUI (``manage.py check``)."""
+
 from django.apps import apps
 from django.core import checks
 

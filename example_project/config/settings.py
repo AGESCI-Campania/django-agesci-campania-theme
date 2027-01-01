@@ -1,4 +1,5 @@
 """Settings del progetto di esempio per django-agesci-theme."""
+
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -93,7 +94,7 @@ AUTHENTICATION_BACKENDS = [
 ]
 ACCOUNT_LOGIN_METHODS = {"email"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
-ACCOUNT_EMAIL_VERIFICATION = "optional"    # evita di richiedere SMTP per provare in locale
+ACCOUNT_EMAIL_VERIFICATION = "optional"  # evita di richiedere SMTP per provare in locale
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 LOGIN_REDIRECT_URL = "/"
 
@@ -104,10 +105,10 @@ FORM_RENDERER = "agesci_theme.forms.AgesciFormRenderer"
 # =========================================================
 #  Personalizzazione tema AGESCI - cambia qui per provare!
 # =========================================================
-AGESCI_THEME_BRANCA = "generico"    # generico | capi | lc | eg | rs | viola | generico2
+AGESCI_THEME_BRANCA = "generico"  # generico | capi | lc | eg | rs | viola | generico2
 AGESCI_THEME_NOME = "Demo AGESCI Campania"
 AGESCI_THEME_NAVBAR_TESTO_SCURO = False
-AGESCI_THEME_HEADER_NAV_OVERFLOW = True   # nav overflow di Bootstrap 6 sulla header_nav
+AGESCI_THEME_HEADER_NAV_OVERFLOW = True  # nav overflow di Bootstrap 6 sulla header_nav
 
 # =========================================================
 #  Icone Bootstrap — cache consigliata per le prestazioni.

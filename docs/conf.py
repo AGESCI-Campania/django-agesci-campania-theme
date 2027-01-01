@@ -54,6 +54,7 @@ rinoh_documents = [
     }
 ]
 
+
 # llms.txt e llms-full.txt, generati dai sorgenti e pubblicati alla radice del sito.
 # Generati subito (non in builder-inited): Sphinx controlla html_extra_path prima.
 def _genera_llms():

@@ -20,6 +20,7 @@ server). Nelle pagine generate viene iniettato uno script che blocca il
 submit e lo spiega all'utente; lo stato "con errori" del form demo è una
 pagina a sé (``/form-demo/errori/``).
 """
+
 import re
 import shutil
 from pathlib import Path
@@ -70,7 +71,9 @@ class Command(BaseCommand):
     help = "Genera la demo statica (HTML + static) per GitHub Pages."
 
     def add_arguments(self, parser):
-        parser.add_argument("--output", required=True, help="Cartella di destinazione (viene svuotata).")
+        parser.add_argument(
+            "--output", required=True, help="Cartella di destinazione (viene svuotata)."
+        )
         parser.add_argument(
             "--prefix",
             default="/",
@@ -133,13 +136,15 @@ class Command(BaseCommand):
         generate."""
         errori = set()
         for file in out.rglob("index.html"):
-            for href in re.findall(r'(?:href|src|action)="([^"#?]*)', file.read_text(encoding="utf-8")):
+            for href in re.findall(
+                r'(?:href|src|action)="([^"#?]*)', file.read_text(encoding="utf-8")
+            ):
                 if not href.startswith("/") or href.startswith("//"):
                     continue
                 if not href.startswith(prefix):
                     errori.add(f"fuori dal prefisso: {href}")
                     continue
-                relativo = href[len(prefix):]
+                relativo = href[len(prefix) :]
                 bersaglio = out / relativo
                 if relativo == "" or relativo.endswith("/"):
                     bersaglio = bersaglio / "index.html"

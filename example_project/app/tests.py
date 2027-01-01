@@ -1,9 +1,10 @@
 """Smoke test del progetto demo: ogni pagina si renderizza, per tutte le branche.
 
 Girano sia col tema Bootstrap 6 sia con CoreUI:
-    uv run python example_project/manage.py test app
-    uv run python example_project/manage.py test app --settings=config.settings_coreui
+    uv run pytest
+    uv run pytest --ds=config.settings_coreui
 """
+
 import re
 from pathlib import Path
 
@@ -29,7 +30,9 @@ class PagineDemoTests(TestCase):
         self.assertContains(r, "invalid-feedback")
 
     def test_login_allauth_invalido_mostra_gli_errori(self):
-        r = self.client.post("/accounts/login/", {"login": "x@example.com", "password": "sbagliata"})
+        r = self.client.post(
+            "/accounts/login/", {"login": "x@example.com", "password": "sbagliata"}
+        )
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, "alert")
 
@@ -51,17 +54,20 @@ class ContrastoBrancheTests(SimpleTestCase):
     def _rgb(valore):
         if valore.startswith("#"):
             cifre = valore[1:] if len(valore) == 7 else "".join(c * 2 for c in valore[1:])
-            return [int(cifre[i:i + 2], 16) for i in (0, 2, 4)]
+            return [int(cifre[i : i + 2], 16) for i in (0, 2, 4)]
         return [float(n) for n in re.fullmatch(r"rgb\((.+)\)", valore)[1].split(",")]
 
     @staticmethod
     def _contrasto(a, b):
         def luminanza(rgb):
-            r, g, b = (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in (c / 255 for c in rgb))
-            return .2126 * r + .7152 * g + .0722 * b
+            r, g, b = (
+                v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+                for v in (c / 255 for c in rgb)
+            )
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
         chiaro, scuro = sorted((luminanza(a), luminanza(b)), reverse=True)
-        return (chiaro + .05) / (scuro + .05)
+        return (chiaro + 0.05) / (scuro + 0.05)
 
     def test_testi_della_branca(self):
         for css in self.CSS:
@@ -70,18 +76,28 @@ class ContrastoBrancheTests(SimpleTestCase):
                 with self.subTest(css=css, branca=branca):
                     blocco = re.search(rf'\[data-branca="?{branca}"?\]\s*{{([^}}]*)}}', testo)[1]
                     colori = dict(re.findall(r"(--ag-[\w-]+):\s*([^;]+)", blocco))
-                    colore = lambda nome: self._rgb(colori[f"--ag-{nome}"])
-                    primario, sfondo, scritta = colore("primary"), colore("primary-subtle"), colore("on-primary-subtle")
-                    mouse = [.12 * p + .88 * s for p, s in zip(primario, sfondo)]
+
+                    def colore(nome, colori=colori):
+                        return self._rgb(colori[f"--ag-{nome}"])
+
+                    primario, sfondo, scritta = (
+                        colore("primary"),
+                        colore("primary-subtle"),
+                        colore("on-primary-subtle"),
+                    )
+                    mouse = [0.12 * p + 0.88 * s for p, s in zip(primario, sfondo, strict=True)]
                     self.assertGreaterEqual(self._contrasto(scritta, sfondo), 4.5)
                     self.assertGreaterEqual(self._contrasto(scritta, mouse), 4.5)
                     self.assertGreaterEqual(self._contrasto(scritta, [255, 255, 255]), 4.5)
                     self.assertGreaterEqual(self._contrasto(scritta, self._rgb("#d9dbde")), 4.5)
                     scuro = "#323a49" if "coreui" in css else "#2d3136"
-                    self.assertGreaterEqual(self._contrasto(colore("primary-chiaro"), self._rgb(scuro)), 4.5)
+                    self.assertGreaterEqual(
+                        self._contrasto(colore("primary-chiaro"), self._rgb(scuro)), 4.5
+                    )
                     for fondo in ("primary-solid", "primary-hover", "primary-active"):
-                        self.assertGreaterEqual(self._contrasto(colore("on-primary"), colore(fondo)), 4.5, fondo)
-
+                        self.assertGreaterEqual(
+                            self._contrasto(colore("on-primary"), colore(fondo)), 4.5, fondo
+                        )
 
     def test_testi_di_stato_coreui(self):
         """--ag-<stato>-testo: prima i valori per i fondi chiari, poi per gli scuri."""
@@ -90,8 +106,12 @@ class ContrastoBrancheTests(SimpleTestCase):
             for stato in ("success", "info", "warning", "danger"):
                 with self.subTest(css=css, stato=stato):
                     chiaro, scuro = re.findall(rf"--ag-{stato}-testo:\s*([^;}}]+)", testo)[:2]
-                    self.assertGreaterEqual(self._contrasto(self._rgb(chiaro), self._rgb("#f3f4f7")), 4.5)
-                    self.assertGreaterEqual(self._contrasto(self._rgb(scuro), self._rgb("#323a49")), 4.5)
+                    self.assertGreaterEqual(
+                        self._contrasto(self._rgb(chiaro), self._rgb("#f3f4f7")), 4.5
+                    )
+                    self.assertGreaterEqual(
+                        self._contrasto(self._rgb(scuro), self._rgb("#323a49")), 4.5
+                    )
 
 
 class MessaggiTests(SimpleTestCase):
@@ -106,7 +126,11 @@ class MessaggiTests(SimpleTestCase):
         from agesci_theme.context_processors import agesci_theme
 
         coreui = apps.is_installed("agesci_coreui")
-        template, prefisso = ("agesci_coreui/base.html", "alert-") if coreui else ("agesci_theme/base.html", "theme-")
+        template, prefisso = (
+            ("agesci_coreui/base.html", "alert-")
+            if coreui
+            else ("agesci_theme/base.html", "theme-")
+        )
         for livello, classe in (
             (constants.DEBUG, "secondary"),
             (constants.INFO, "info"),
@@ -163,12 +187,15 @@ class WidgetBootstrap6Tests(TestCase):
 
     def test_combobox_multiplo_legge_un_campo_per_valore(self):
         from django import forms
-
         from django.http import QueryDict
 
         from agesci_theme.forms import ComboboxMultiplo
 
-        F = self._form(b=forms.MultipleChoiceField(choices=[("lc", "L/C"), ("eg", "E/G")], widget=ComboboxMultiplo()))
+        F = self._form(
+            b=forms.MultipleChoiceField(
+                choices=[("lc", "L/C"), ("eg", "E/G")], widget=ComboboxMultiplo()
+            )
+        )
         form = F(QueryDict("b=lc&b=eg"))
         self.assertTrue(form.is_valid(), form.errors)
         self.assertEqual(form.cleaned_data["b"], ["lc", "eg"])
@@ -195,7 +222,10 @@ class WidgetBootstrap6Tests(TestCase):
 
         from agesci_theme.forms import CodiceOTP, InputConAdorno
 
-        F = self._form(codice=forms.CharField(widget=CodiceOTP()), quota=forms.CharField(widget=InputConAdorno(prefisso="€")))
+        F = self._form(
+            codice=forms.CharField(widget=CodiceOTP()),
+            quota=forms.CharField(widget=InputConAdorno(prefisso="€")),
+        )
         form = F({})
         form.is_valid()
         self.assertIn('class="otp otp-connected is-invalid"', str(form["codice"]))

@@ -5,6 +5,17 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ---
 
+## Non rilasciato
+
+### Modificato
+
+- **Python 3.14 è il minimo** per entrambi i pacchetti (prima 3.12), come le altre piattaforme AGESCI Campania. Con Python 3.12 o
+  3.13 restano installabili le versioni già pubblicate: fino alla 3.0.0a9 (CoreUI 0.2.0a8) e la serie 2.7.
+- **Licenza MIT** intestata ad Andrea Bruno, come prevedono le linee guida comuni. Le condizioni d'uso non cambiano.
+- Sviluppo del tema: Ruff, mypy e pytest in locale e in CI. Nessun effetto sulle app.
+
+---
+
 ## [3.0.0a9] e [CoreUI 0.2.0a8] — 2026-12-30 (pre-release)
 
 ### Corretto

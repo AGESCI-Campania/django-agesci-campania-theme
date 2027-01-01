@@ -5,6 +5,7 @@ Uso nei template:
     {% ag_hero title="Benvenuto" subtitle="Testo di esempio" %}
     {% ag_feature_card icon="star-fill" title="Funzionalità" description="..." %}
 """
+
 import json
 import uuid
 
@@ -57,7 +58,9 @@ def ag_feature_grid(items, cols=3):
     items: lista di dict con chiavi title, description, icon, variant (opzionale)
     cols: numero di colonne su desktop (2, 3 o 4)
     """
-    row_cols_class = {2: "md:row-cols-2", 3: "md:row-cols-3", 4: "md:row-cols-4"}.get(cols, "md:row-cols-3")
+    row_cols_class = {2: "md:row-cols-2", 3: "md:row-cols-3", 4: "md:row-cols-4"}.get(
+        cols, "md:row-cols-3"
+    )
     return {"items": items, "cols": cols, "row_cols_class": row_cols_class}
 
 
@@ -155,7 +158,13 @@ def ag_modal_trigger(modal_id, label="Apri", variant="primary", size=""):
     Accoppiato con il template agesci_theme/components/modal.html (via {% include %}).
     size: "sm" | "lg" | ""
     """
-    return {"modal_id": modal_id, "label": label, "variant": variant, "theme": _theme(variant), "size": size}
+    return {
+        "modal_id": modal_id,
+        "label": label,
+        "variant": variant,
+        "theme": _theme(variant),
+        "size": size,
+    }
 
 
 @register.inclusion_tag("agesci_theme/components/masonry_grid.html")
@@ -320,13 +329,27 @@ def _iniziali(nome):
 
 # Stato dell'avatar: nomi CoreUI (success/warning/…) -> classi Bootstrap 6.
 _STATO_AVATAR = {
-    "success": "online", "online": "online",
-    "secondary": "offline", "offline": "offline",
-    "danger": "busy", "busy": "busy",
-    "warning": "away", "away": "away",
+    "success": "online",
+    "online": "online",
+    "secondary": "offline",
+    "offline": "offline",
+    "danger": "busy",
+    "busy": "busy",
+    "warning": "away",
+    "away": "away",
 }
-_STATO_AVATAR_COREUI = {"online": "success", "offline": "secondary", "busy": "danger", "away": "warning"}
-_STATO_AVATAR_ETICHETTA = {"online": "In linea", "offline": "Non in linea", "busy": "Occupato", "away": "Assente"}
+_STATO_AVATAR_COREUI = {
+    "online": "success",
+    "offline": "secondary",
+    "busy": "danger",
+    "away": "warning",
+}
+_STATO_AVATAR_ETICHETTA = {
+    "online": "In linea",
+    "offline": "Non in linea",
+    "busy": "Occupato",
+    "away": "Assente",
+}
 
 
 @register.inclusion_tag("agesci_theme/components/avatar.html")

@@ -6,6 +6,7 @@ anche dal renderer di default di Django: basta ``agesci_coreui`` in
 ``INSTALLED_APPS``. Il JS viene da ``coreui.bundle.min.js``, già caricato da
 ``agesci_coreui/base.html``.
 """
+
 from pathlib import Path
 
 from django import forms

@@ -1,6 +1,6 @@
+from app.views import components, form_demo, form_demo_errori, home
 from django.contrib import admin
 from django.urls import include, path
-from app.views import components, form_demo, form_demo_errori, home
 
 urlpatterns = [
     path("admin/", admin.site.urls),

@@ -5,6 +5,7 @@ Uso nei template:
     {% emblema_zona "napoli" css_class="img-fluid" %}
     <span class="badge {% branca_bg %}">...</span>
 """
+
 from django import template
 from django.templatetags.static import static
 from django.urls import get_script_prefix
