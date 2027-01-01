@@ -24,11 +24,12 @@
   {% block header %}
   <header>
     {# ── Barra superiore: logo + nav icone (desktop) + hamburger (mobile) ── #}
+    {# Logo, nome e sottotitolo: stesso markup in partials/brand.html, per chi sostituisce il blocco header. #}
     <div class="ag-header-top px-5 py-3 d-flex flex-wrap align-items-center">
 
       <a href="{% block brand_url %}{% ag_home_url %}{% endblock %}" class="ag-header-brand my-3 lg:my-0">
         <img src="{% static agesci_theme_logo_navbar %}" alt="{{ agesci_theme_nome }}">
-        <span class="d-none sm:d-inline">{% block brand_text %}{{ agesci_theme_nome }}{% endblock %}</span>
+        {% if agesci_theme_sottotitolo %}<span class="ag-header-brand__testi">{% endif %}<span class="d-none sm:d-inline">{% block brand_text %}{{ agesci_theme_nome }}{% endblock %}</span>{% if agesci_theme_sottotitolo %}<span class="ag-header-brand__sottotitolo d-none md:d-block">{{ agesci_theme_sottotitolo }}</span></span>{% endif %}
       </a>
 
       {# Nav desktop: icona (sopra) + etichetta (sotto), visibile solo da lg #}

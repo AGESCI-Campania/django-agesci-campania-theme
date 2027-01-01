@@ -75,6 +75,8 @@ Testo mostrato accanto al logo nella barra superiore. Default: `agesci_theme_nom
 {% block brand_text %}Zona Vesuvio{% endblock %}
 ```
 
+La riga piccola sotto il nome è un'impostazione: [`AGESCI_THEME_SOTTOTITOLO`](configurazione.md#agesci-theme-sottotitolo).
+
 ---
 
 ### `header_nav`

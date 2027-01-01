@@ -96,6 +96,10 @@ Per datepicker, codici OTP, robustezza della password, testo o icona dentro il c
 slider usa i widget di `agesci_theme.forms` (`SelettoreData`, `CodiceOTP`, `PasswordConRobustezza`, `InputConAdorno`,
 `Combobox`/`ComboboxMultiplo`, `InputChip`/`CampoChip`, `Cursore`) invece di scrivere a mano il markup Bootstrap 6.
 Sono solo per il tema Bootstrap 6: vedi [Form e validazione](forms.md#widget-dei-componenti-form-di-bootstrap-6).
+Sottotitolo nella testata: `AGESCI_THEME_SOTTOTITOLO`, non markup proprio. Se sostituisci il blocco `header`, includi
+`agesci_theme/partials/brand.html` (`url`, `nome_sempre`, `classe`) invece di ricopiare logo e nome. Il footer sta già in fondo nelle
+pagine corte: niente CSS su `.ag-scroll-area`.
+
 Con `AGESCI_THEME_HEADER_NAV_OVERFLOW = True` le voci di `header_nav` devono essere `<li class="nav-item">`.
 
 ## Per chi aggiorna alla 3.0.0a6 (CoreUI 0.2.0a5)

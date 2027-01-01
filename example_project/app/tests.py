@@ -164,6 +164,58 @@ class AvvisoBrowserTests(TestCase):
         self.assertNotIn("browser-check.js", self._html(False))
 
 
+class SottotitoloTests(SimpleTestCase):
+    """AGESCI_THEME_SOTTOTITOLO (issue #15)."""
+
+    def _brand(self, template, sottotitolo, selettore, **contesto):
+        from django.template.loader import render_to_string
+
+        from agesci_theme.context_processors import agesci_theme
+
+        with override_settings(AGESCI_THEME_SOTTOTITOLO=sottotitolo):
+            html = render_to_string(template, {**agesci_theme(None), **contesto})
+        trovato = re.search(rf'<a [^>]*class="{selettore}.*?</a>', html, re.DOTALL)
+        assert trovato is not None
+        return trovato[0]
+
+    def test_vuoto_lascia_la_testata_com_era(self):
+        html = self._brand("agesci_theme/base.html", "", "ag-header-brand")
+        self.assertIn(
+            '\n        <span class="d-none sm:d-inline">Demo AGESCI Campania</span>\n', html
+        )
+        self.assertEqual(html.count("<span"), 1)
+
+    def test_partial_uguale_a_base(self):
+        for testo in ("", "Prova <b>"):
+            with self.subTest(testo=testo):
+                selettore = "ag-header-brand"
+                base = self._brand("agesci_theme/base.html", testo, selettore)
+                partial = self._brand(
+                    "agesci_theme/partials/brand.html", testo, selettore, classe="my-3 lg:my-0"
+                )
+                self.assertHTMLEqual(base, partial)
+                self.assertEqual("Prova &lt;b&gt;" in base, bool(testo))
+
+    def test_partial_con_parametri(self):
+        html = self._brand(
+            "agesci_theme/partials/brand.html",
+            "Prova",
+            "ag-header-brand",
+            url="/casa/",
+            nome_sempre=True,
+        )
+        self.assertIn('href="/casa/"', html)
+        self.assertIn("<span>Demo AGESCI Campania</span>", html)
+
+    def test_coreui(self):
+        with override_settings(
+            INSTALLED_APPS=["agesci_coreui", "agesci_theme", "django.contrib.staticfiles"]
+        ):
+            for testo in ("", "Prova"):
+                html = self._brand("agesci_coreui/base.html", testo, "sidebar-brand")
+                self.assertEqual("ag-sidebar-brand-sottotitolo" in html, bool(testo))
+
+
 class WidgetBootstrap6Tests(TestCase):
     """Logica lato server dei widget dei componenti form di Bootstrap 6
     (agesci_theme.forms); il comportamento nel browser è del JS di Bootstrap."""

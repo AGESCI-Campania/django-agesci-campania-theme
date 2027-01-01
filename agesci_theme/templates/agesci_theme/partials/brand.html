@@ -1,0 +1,18 @@
+{% load static agesci_tags %}{% comment %}
+  Logo, nome e sottotitolo (AGESCI_THEME_SOTTOTITOLO), per chi sostituisce il blocco `header` di base.html:
+
+    <div class="ag-header-top px-5 py-3 d-flex align-items-center">
+      {% include "agesci_theme/partials/brand.html" with nome_sempre=True %}
+    </div>
+
+  Parametri, tutti facoltativi:
+    url          destinazione del link (default: radice del sito)
+    nome_sempre  True: il nome si vede anche sotto i 576px, dove base.html lascia solo il logo
+    classe       classi aggiuntive del link
+
+  base.html NON lo include: brand_url e brand_text sono blocchi e in un include non si erediterebbero.
+  Il markup deve restare uguale a quello di base.html (lo controlla SottotitoloTests).
+{% endcomment %}<a href="{% if url %}{{ url }}{% else %}{% ag_home_url %}{% endif %}" class="ag-header-brand{% if classe %} {{ classe }}{% endif %}">
+  <img src="{% static agesci_theme_logo_navbar %}" alt="{% if not nome_sempre %}{{ agesci_theme_nome }}{% endif %}">
+  {% if agesci_theme_sottotitolo %}<span class="ag-header-brand__testi">{% endif %}<span{% if not nome_sempre %} class="d-none sm:d-inline"{% endif %}>{{ agesci_theme_nome }}</span>{% if agesci_theme_sottotitolo %}<span class="ag-header-brand__sottotitolo d-none md:d-block">{{ agesci_theme_sottotitolo }}</span></span>{% endif %}
+</a>

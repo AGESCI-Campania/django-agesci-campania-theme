@@ -7,11 +7,11 @@
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-6.0%20alpha-7952B3.svg?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
 [![uv](https://img.shields.io/badge/packaged%20with-uv-DE5FE9.svg?logo=uv&logoColor=white)](https://github.com/astral-sh/uv)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![Version](https://img.shields.io/badge/version-3.0.0a10-informational.svg)](https://github.com/AGESCI-Campania/django-agesci-campania-theme/blob/main/pyproject.toml)
+[![Version](https://img.shields.io/badge/version-3.0.0a11-informational.svg)](https://github.com/AGESCI-Campania/django-agesci-campania-theme/blob/main/pyproject.toml)
 
 Tema **Bootstrap 6** riusabile per le applicazioni **Django** dell'**AGESCI Campania**.
 
-> **Pre-release 3.0.0a10** — Bootstrap 6 è in alpha (`6.0.0-alpha.2`); installa con
+> **Pre-release 3.0.0a11** — Bootstrap 6 è in alpha (`6.0.0-alpha.2`); installa con
 > `uv add --prerelease allow django-agesci-campania-theme`. Arrivi dalla 2.x? Leggi la
 > [guida alla migrazione](https://django-agesci-campania-theme.readthedocs.io/it/latest/migrazione-bootstrap-6.html) (browser minimi: Chrome/Edge 138,
 > Firefox 147, Safari 26; per browser più vecchi resta sulla 2.7: `"django-agesci-campania-theme>=2.7,<3"`). Il pacchetto CoreUI resta su Bootstrap 5/CoreUI 5.
@@ -123,6 +123,7 @@ AGESCI_THEME_BRANCA = "generico"      # generico | capi | lc | eg | rs | viola |
 AGESCI_THEME_NOME = "Zona Vesuvio"     # mostrato in navbar/footer/title
 # Navbar con testo scuro: utile per branca chiara (es. lc = giallo)
 AGESCI_THEME_NAVBAR_TESTO_SCURO = False
+AGESCI_THEME_SOTTOTITOLO = ""  # riga piccola sotto il nome nella testata
 
 # Loghi/favicon personalizzati (path relativi a STATIC).
 # Se omessi usano gli asset AGESCI Campania inclusi nel pacchetto.

@@ -27,7 +27,7 @@
     <div class="sidebar-header border-bottom">
       <a class="sidebar-brand" href="{% block brand_url %}{% ag_home_url %}{% endblock %}">
         <img class="sidebar-brand-full" src="{% static agesci_theme_logo_navbar %}" alt="{{ agesci_theme_nome }}">
-        <span class="sidebar-brand-full ag-sidebar-brand-text">{% block brand_text %}{{ agesci_theme_nome }}{% endblock %}</span>
+        <span class="sidebar-brand-full ag-sidebar-brand-text">{% block brand_text %}{{ agesci_theme_nome }}{% endblock %}{% if agesci_theme_sottotitolo %}<span class="ag-sidebar-brand-sottotitolo d-none d-lg-block">{{ agesci_theme_sottotitolo }}</span>{% endif %}</span>
         <img class="sidebar-brand-narrow" src="{% static agesci_theme_logo_navbar %}" alt="{{ agesci_theme_nome }}">
       </a>
       <button class="ag-sidebar-close d-lg-none" type="button" data-coreui-close="sidebar" aria-label="Chiudi menu laterale">

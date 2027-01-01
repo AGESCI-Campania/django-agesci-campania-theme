@@ -5,6 +5,28 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.0.0/).
 
 ---
 
+## [3.0.0a11] e [CoreUI 0.2.0a10] — 2027-01-01 (pre-release)
+
+### Aggiunto
+
+- **`AGESCI_THEME_SOTTOTITOLO`**, in entrambi i temi: riga piccola sotto il nome dell'app nella barra superiore (in CoreUI nella barra
+  laterale). Vuota per default: chi non la imposta non vede cambiamenti
+  ([#15](https://github.com/AGESCI-Campania/django-agesci-campania-theme/issues/15)).
+- **`agesci_theme/partials/brand.html`**: logo, nome e sottotitolo per chi sostituisce il blocco `header`. Vedi
+  [Header personalizzato](layout.md#header-personalizzato).
+
+### Corretto
+
+- **Pagine corte, tema Bootstrap**: il footer sta in fondo alla finestra, su computer e telefono, e non subito sotto il testo
+  ([#16](https://github.com/AGESCI-Campania/django-agesci-campania-theme/issues/16)). Chi l'aveva corretto nel proprio CSS può togliere
+  le regole su `.ag-scroll-area`.
+
+### Modificato
+
+- CoreUI richiede il tema base `>=3.0.0a11`.
+
+---
+
 ## [3.0.0a10] e [CoreUI 0.2.0a9] — 2027-01-01 (pre-release)
 
 ### Modificato

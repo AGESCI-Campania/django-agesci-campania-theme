@@ -39,13 +39,46 @@ Vedi [Sidebar](componenti.md#sidebar).
 
 ---
 
+### Pagine corte
+
+Se il contenuto è più corto della finestra, `<main>` si allunga e il footer sta in fondo, anche sul telefono. Nelle pagine lunghe
+il footer arriva dopo il contenuto. Non serve CSS nell'app: chi aveva aggiunto regole proprie su `.ag-scroll-area` per questo può toglierle.
+
+---
+
+## Header personalizzato
+
+Chi sostituisce il blocco `header` non deve ricopiare logo, nome e [sottotitolo](configurazione.md#agesci-theme-sottotitolo):
+
+```django
+{% block header %}
+<header>
+  <div class="ag-header-top px-5 py-3 d-flex align-items-center">
+    {% include "agesci_theme/partials/brand.html" with nome_sempre=True %}
+    …
+  </div>
+</header>
+{% endblock %}
+```
+
+| Parametro | Default | Descrizione |
+|---|---|---|
+| `url` | radice del sito | destinazione del link; per una pagina dell'app: `{% url 'home' as home %}` e poi `with url=home` |
+| `nome_sempre` | `False` | `True`: il nome si vede anche sotto i 576px, dove `base.html` lascia solo il logo |
+| `classe` | — | classi aggiuntive del link |
+
+Il partial vale per il tema Bootstrap 6. I blocchi `brand_url` e `brand_text` sono solo di `base.html`: qui il nome è
+sempre `AGESCI_THEME_NOME`.
+
+---
+
 ## Layout mobile (< 1024 px)
 
 Su schermi stretti il tema ripristina il **flusso normale del documento**:
 
 - Il body si estende con il contenuto.
 - La pagina scorre per intero (non solo il `<main>`).
-- Il footer si trova fisicamente in fondo al contenuto HTML.
+- Il footer si trova dopo il contenuto; se la pagina è corta, in fondo alla finestra.
 - La sidebar (se presente) diventa anch'essa un drawer Bootstrap 6
   (`<dialog class="lg:drawer">`), nascosto di default e apribile dal bottone flottante
   `.ag-sidebar__mobile-toggle` — non occupa più spazio nel flusso verticale.
@@ -63,6 +96,17 @@ Il CSS in `_layout.scss` applica le regole di viewport solo da lg:
 body { height: 100vh; overflow: hidden; }
 .ag-scroll-area { min-height: 0; overflow-y: auto; }
 ```
+
+e a ogni larghezza:
+
+```css
+body { min-height: 100dvh; }
+.ag-scroll-area { display: flex; flex-direction: column; }
+.ag-scroll-area > * { flex-shrink: 0; }
+.ag-scroll-area > main { flex-grow: 1; }
+```
+
+`flex-shrink: 0` serve nelle pagine lunghe: senza, `<main>` e footer si schiaccerebbero invece di far scorrere l'area.
 
 Il `body` usa `d-flex flex-column` nel markup HTML. La `<div class="d-flex flex-grow-1">` interna
 affianca sidebar e area contenuto; `.ag-scroll-area` usa `flex-grow-1` per occupare tutto lo

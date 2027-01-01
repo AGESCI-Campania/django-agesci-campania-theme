@@ -17,6 +17,27 @@
 
     &:hover { text-decoration: underline; }
     img { height: 40px; width: auto; }
+
+    // AGESCI_THEME_SOTTOTITOLO: nome e sottotitolo insieme non superano i 40px
+    // del logo, quindi la barra non cresce. Il limite di larghezza evita che un
+    // testo lungo mandi a capo hamburger o nav (.ag-header-top e' flex-wrap).
+    &__testi {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding-inline-end: 1rem; // stacco dalla prima voce di header_nav
+      line-height: 1.25;
+    }
+
+    &__sottotitolo {
+      max-width: calc(100vw - 14rem);
+      overflow: hidden;
+      font-size: .8rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      @media (min-width: 1024px) { max-width: 45vw; }
+    }
   }
 
   .ag-header-nav {

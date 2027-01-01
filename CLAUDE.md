@@ -157,6 +157,7 @@ sempre.
   (il wrapper flex che contiene `<main>` + `<footer>` come fratelli), non su
   `main` direttamente. NON usare `min-vh-100` sul body. NON rimettere
   `overflow-y: auto` su `main` — lo scroll deve stare su `.ag-scroll-area`
+  (colonna flex: `main` cresce, i figli hanno `flex-shrink: 0`, footer in fondo nelle pagine corte)
   così il footer occupa tutta la larghezza del wrapper indipendentemente dal
   `.container` di `<main>`.
 - **Header e breadcrumb full-width**: `ag-header-top`, `ag-header-bottom` e
@@ -164,6 +165,8 @@ sempre.
   contenuto si estende a tutta la larghezza; il padding laterale `px-3` è
   applicato direttamente sull'elemento esterno. Non reintrodurre `.container`
   dentro le barre dell'header.
+- **Logo, nome e sottotitolo hanno markup doppio**: in `base.html` (coi blocchi `brand_*`) e in `partials/brand.html` (per chi sostituisce
+  il blocco `header`). Cambiali insieme: `SottotitoloTests` confronta i due.
 - **L'HTML dell'header è in `base.html`, non in `header.html`**: i blocchi
   `header_nav`, `offcanvas_nav`, `header_search`, `header_actions` funzionano
   con l'ereditarietà Django solo perché sono definiti DIRETTAMENTE in `base.html`.
@@ -264,7 +267,7 @@ uv build --package django-agesci-campania-coreui-theme   # pacchetto CoreUI
 
 Rilascio: tag `vX.Y.Z` → tema Bootstrap, tag `coreui-vX.Y.Z` → tema CoreUI
 (stesso `publish.yml`, vedi `PUBLISHING.md`). La 3.x esce come pre-release
-(`v3.0.0a10`, `gh release create --prerelease`) da `main`; la 2.7.x vive nel branch `bootstrap-5`.
+(`v3.0.0a11`, `gh release create --prerelease`) da `main`; la 2.7.x vive nel branch `bootstrap-5`.
 
 Modificare i colori (richiede Node.js):
 
@@ -401,7 +404,7 @@ Il context processor espone in ogni template le variabili `agesci_theme_*`
 (nomi lowercase delle settings `AGESCI_THEME_*`). Settings sovrascrivibili:
 `AGESCI_THEME_BRANCA`, `AGESCI_THEME_NOME`, `AGESCI_THEME_LOGO`,
 `AGESCI_THEME_LOGO_NAVBAR`, `AGESCI_THEME_EMBLEMA`, `AGESCI_THEME_FAVICON_32`,
-`AGESCI_THEME_FAVICON_16`, `AGESCI_THEME_NAVBAR_TESTO_SCURO`.
+`AGESCI_THEME_FAVICON_16`, `AGESCI_THEME_NAVBAR_TESTO_SCURO`, `AGESCI_THEME_SOTTOTITOLO`.
 
 Passo opzionale, per lo styling Bootstrap 6 dei form Django (e di
 django-allauth, se installato) — vedi `docs/forms.md`:

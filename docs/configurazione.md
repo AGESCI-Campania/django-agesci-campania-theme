@@ -47,6 +47,25 @@ AGESCI_THEME_NOME = "Zona Vesuvio"
 
 ---
 
+### `AGESCI_THEME_SOTTOTITOLO`
+
+**Tipo:** `str` — **Default:** `""` (nessun sottotitolo) — dalla 3.0.0a11 (CoreUI 0.2.0a10)
+
+Riga piccola sotto il nome, nella barra superiore: dice a cosa serve l'app.
+
+```python
+AGESCI_THEME_SOTTOTITOLO = "La piattaforma amministrativa di AGESCI Regione Campania"
+```
+
+Ha il colore del testo della barra (`--ag-on-primary`), quindi si legge con tutte le branche. Si vede da 768px in su; sugli
+schermi più stretti non compare. Sta su una riga sola e, se è troppo lungo, finisce con i puntini: meglio restare sotto i 60 caratteri.
+In CoreUI sta nella barra laterale, sotto il nome, da 992px in su e va a capo.
+
+Chi sostituisce il blocco `header` può includere logo, nome e sottotitolo: vedi
+[Header personalizzato](layout.md#header-personalizzato).
+
+---
+
 ### `AGESCI_THEME_NAVBAR_TESTO_SCURO`
 
 **Tipo:** `bool` — **Default:** `False`
@@ -205,6 +224,7 @@ disponibili queste variabili in **ogni template** (nomi in minuscolo):
 |---|---|
 | `agesci_theme_branca` | `AGESCI_THEME_BRANCA` |
 | `agesci_theme_nome` | `AGESCI_THEME_NOME` |
+| `agesci_theme_sottotitolo` | `AGESCI_THEME_SOTTOTITOLO` |
 | `agesci_theme_logo` | `AGESCI_THEME_LOGO` |
 | `agesci_theme_logo_navbar` | `AGESCI_THEME_LOGO_NAVBAR` |
 | `agesci_theme_emblema` | `AGESCI_THEME_EMBLEMA` |
@@ -223,6 +243,7 @@ disponibili queste variabili in **ogni template** (nomi in minuscolo):
 
 AGESCI_THEME_BRANCA              = "eg"
 AGESCI_THEME_NOME                = "Zona Partenio"
+AGESCI_THEME_SOTTOTITOLO         = "Calendario e attività della Zona"
 AGESCI_THEME_NAVBAR_TESTO_SCURO  = False
 AGESCI_THEME_LOGO_NAVBAR         = "zona/img/logo_navbar.svg"
 AGESCI_THEME_EMBLEMA             = "zona/img/emblema_zona.png"

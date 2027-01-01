@@ -64,6 +64,15 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+  // AGESCI_THEME_SOTTOTITOLO: la sidebar e' stretta, il testo va a capo
+  .ag-sidebar-brand-sottotitolo {
+    font-family: "Open Sans", system-ui, sans-serif;
+    font-size: .75rem;
+    font-weight: 400;
+    line-height: 1.25;
+    white-space: normal;
+  }
 }
 
 // Link attivo: barra laterale nel colore della branca

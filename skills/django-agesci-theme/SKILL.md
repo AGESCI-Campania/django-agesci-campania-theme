@@ -51,6 +51,7 @@ Documentazione completa: https://django-agesci-campania-theme.readthedocs.io/it/
 - Commenti Django `{# … #}` su UNA riga: su più righe finiscono nell'HTML.
 - Niente link `"/…"` fissi: `{% url %}` o `{% ag_home_url %}`.
 - Form: i campi sono avvolti in `<div class="form-field">`, mai `<p>` (il browser chiude il `<p>` e rompe `.invalid-feedback`).
+- Sottotitolo nella testata: `AGESCI_THEME_SOTTOTITOLO`; con un blocco `header` proprio includi `agesci_theme/partials/brand.html`.
 - Con `AGESCI_THEME_HEADER_NAV_OVERFLOW = True` le voci di `header_nav` sono `<li class="nav-item">`, altrimenti non entrano mai nel menu «Altro».
 - Colori: niente esadecimali. Il colore segue la branca (`AGESCI_THEME_BRANCA`: `generico, capi, lc, eg, rs, viola, generico2`, scritta in
   `data-branca` su `<html>`): usa `var(--ag-primary)`, `bg-ag-*`/`text-ag-*` o `theme-primary`.

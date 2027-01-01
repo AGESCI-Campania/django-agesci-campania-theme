@@ -21,6 +21,8 @@ BRANCHE_VALIDE = {"generico", "capi", "lc", "eg", "rs", "viola", "generico2"}
 DEFAULTS = {
     "AGESCI_THEME_BRANCA": "generico",
     "AGESCI_THEME_NOME": "AGESCI Campania",
+    # riga piccola sotto il nome nella testata (vuota: non compare)
+    "AGESCI_THEME_SOTTOTITOLO": "",
     # path relativi a STATIC, sovrascrivibili da settings del progetto
     "AGESCI_THEME_LOGO": "agesci_theme/img/agescicam-logo-black.svg",
     "AGESCI_THEME_LOGO_NAVBAR": "agesci_theme/img/EMBLEMA_CAMPANIA_WHITE.svg",
