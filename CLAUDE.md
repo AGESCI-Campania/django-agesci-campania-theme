@@ -22,7 +22,7 @@ Questo progetto segue le linee guida delle piattaforme AGESCI Campania. Leggerle
 struttura, stack o rilascio (versione sempre aggiornata):
 <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
 
-- **Linee guida: v2.5** — se la versione pubblicata è più recente, leggere le «Azioni per i progetti» nel suo
+- **Linee guida: v2.6** — se la versione pubblicata è più recente, leggere le «Azioni per i progetti» nel suo
   `CHANGELOG.md` e segnalarle all'utente; non applicarle senza conferma.
 - **Archetipo**: E, libreria (§ 5.3). È il repo proprietario del contratto dell'interfaccia (`llms.txt`, § 0.2).
 - **Ruoli locali comunicati a Timone** (`INTEGRAZIONE-RUOLI.md`, contratto facoltativo): il tema non aderisce, non ha
